@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic Worded Problems Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+/* Layout: exercise-book page on graph paper (matches the Venn, Tree and Bivariate tasks); one part per screen with a sticky progress strip. */
+:root{
+  --paper:#f6f8fc; --grid:#e6ebf4; --surface:#ffffff; --ink:#1b2333; --muted:#596378;
+  --line:#d3dae7; --accent:#2350b8; --accent-soft:#e3eafb; --mean:#e07a1f; --guide:#a66300;
+  --ok:#1d8048; --ok-soft:#e1f3e8; --bad:#c13a3a; --bad-soft:#fbe6e6; --warn:#a66300;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Lexend", "Segoe UI", system-ui, sans-serif;
+  --f-math:"STIX Two Text", "Cambria Math", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10151f; --grid:#161d2b; --surface:#19202e; --ink:#e7ebf3; --muted:#a0aabd;
+  --line:#2f3a51; --accent:#86a8ff; --accent-soft:#25335a; --mean:#f5a35a; --guide:#f0b35a;
+  --ok:#5fcf8c; --ok-soft:#183626; --bad:#ff8585; --bad-soft:#3d1d22; --warn:#f0b35a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10151f; --grid:#161d2b; --surface:#19202e; --ink:#e7ebf3; --muted:#a0aabd;
+  --line:#2f3a51; --accent:#86a8ff; --accent-soft:#25335a; --mean:#f5a35a; --guide:#f0b35a;
+  --ok:#5fcf8c; --ok-soft:#183626; --bad:#ff8585; --bad-soft:#3d1d22; --warn:#f0b35a; color-scheme:dark}
+:root{--miss:#e07a0c; --miss-soft:rgba(240,138,28,.45); --miss-bg:#fff1e0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--miss:#f5a35a; --miss-soft:rgba(245,163,90,.45); --miss-bg:#3a2714}}
+:root[data-theme="dark"]{--miss:#f5a35a; --miss-soft:rgba(245,163,90,.45); --miss-bg:#3a2714}
+/* teacher results colours: green 76-100%, orange 50-75%, red below 50% */
+:root{--band-g:#b7e1cd; --band-g-ink:#0f3d23; --band-o:#fcd9a8; --band-o-ink:#5a3300; --band-r:#f4c7c3; --band-r-ink:#5c1612}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:800}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.m{font-family:var(--f-math);font-weight:600;font-size:1.12em;white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .bar{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.who{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 140px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:600 .85rem var(--f-body);cursor:pointer;display:grid;place-items:center}
+.step.cur{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.step.done{border-color:var(--accent);color:var(--accent)}
+.step:disabled{opacity:.4;cursor:not-allowed}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.95rem}
+.timer.over{color:var(--warn)}
+.tr-end{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn.end-btn{padding:8px 14px;font-size:.88rem;border-radius:10px;min-height:44px;line-height:1.2}
+.end-confirm{max-width:1240px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+.end-confirm p{margin:0}
+.end-btns{display:flex;gap:10px}
+.end-btns .btn{min-height:44px;padding:8px 18px}
+@media (max-width:560px){.who{flex:1 1 70px}.live-stat{min-width:0;max-width:62%;overflow:hidden;text-overflow:ellipsis}.tr-end{width:100%;justify-content:space-between}.btn.end-btn{font-size:.82rem;padding:6px 10px}}
+/* Phone held sideways: keep the sticky bar short so the task has room */
+@media (max-height:500px) and (min-width:561px){
+  .top .bar{padding-block:6px;row-gap:6px}
+  .steps{gap:4px}
+  .step{width:36px;height:36px}
+  .tr-end{gap:8px}
+  .btn.end-btn{font-size:.8rem;padding:6px 10px;min-height:40px}
+}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:22px;min-width:0}
+.panel-head{display:grid;gap:6px}
+.q{display:grid;gap:12px;padding-top:18px;border-top:1px dashed var(--line);min-width:0}
+.q-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q-top>span:nth-child(2){flex:1 1 240px;min-width:0}
+.q-num{font-family:var(--f-display);font-weight:800;color:var(--accent)}
+.q-tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.q-mark{margin-left:auto;font-weight:600;font-size:.9rem;padding:2px 10px;border-radius:99px}
+.q-mark:empty{display:none}
+.q.ok .q-mark{background:var(--ok-soft);color:var(--ok)}
+.q.part .q-mark{background:var(--accent-soft);color:var(--accent)}
+.q.bad .q-mark{background:var(--bad-soft);color:var(--bad)}
+.tip{font-size:.9rem;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.95rem}
+.ctx{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+
+/* graphs */
+.plot{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.plot .pbg{fill:var(--surface)}
+.plot .gl{stroke:var(--line);stroke-width:1}
+.plot .ax{stroke:var(--ink);stroke-width:1.8}
+.plot .frame{fill:none;stroke:var(--line);stroke-width:1}
+.plot .tk{fill:var(--muted);font:500 11px var(--f-body)}
+.plot .tt{fill:var(--ink);font:600 12px var(--f-body)}
+.plot .pt{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+.plot .pt.given{fill:var(--muted)}
+.plot .pt.okc{fill:var(--ok)}
+.plot .pt.badc{fill:var(--bad)}
+.plot .ring{fill:none;stroke:var(--ok);stroke-width:2.2;stroke-dasharray:3 2}
+.plot .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
+.plot .axl{stroke:var(--mean);stroke-width:2;stroke-dasharray:6 4}
+.plot .kp{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.plot .lab{font:700 14px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.plot.tap{cursor:crosshair}
+.graph-box{max-width:460px;width:100%;min-width:0}
+.graph-row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.graph-row{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.status{font-size:.88rem;color:var(--muted)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start;min-width:0;background:var(--surface)}
+.row-l{font-size:.85rem;font-weight:600;color:var(--muted)}
+
+/* tables */
+.tw-wrap{overflow-x:auto}
+table.tw{border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.tw th,table.tw td{border:1.5px solid var(--ink);padding:6px 8px;text-align:center;min-width:52px}
+table.tw th{background:var(--paper);font-weight:600;font-family:var(--f-math);font-size:1.1rem}
+table.tw td{font-weight:600}
+table.tw td input.box{width:3.4em}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .95rem var(--f-body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 14px;cursor:pointer;text-align:left}
+.chip.m-chip{font-family:var(--f-math);font-size:1.1rem;font-weight:600}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.chip.should{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-soft)}
+.chip.should[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+.chip.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.tf{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.tf:last-child{border-bottom:0}
+.tf>span{flex:1 1 240px;min-width:0}
+
+/* word bank + sentences */
+.bank{display:flex;flex-wrap:wrap;gap:6px 8px}
+.bank span{padding:3px 12px;border:1.5px solid var(--accent);border-radius:99px;font-weight:600;font-size:.92rem;color:var(--accent);background:var(--surface)}
+.sent{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:6px 0}
+.sent .ql{font-weight:600;color:var(--muted)}
+select.pick{font:500 .95rem var(--f-body);padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+select.pick:focus{border-color:var(--accent);outline:none}
+select.pick.okc{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.badc{border-color:var(--bad);background:var(--bad-soft)}
+
+/* inputs */
+input.box{font:600 1rem var(--f-body);text-align:center;padding:6px 4px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;width:4.2em}
+input.box:focus{border-color:var(--accent);outline:none}
+input.box.okc{border-color:var(--ok);background:var(--ok-soft)}
+input.box.badc{border-color:var(--bad);background:var(--bad-soft)}
+.calc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.05rem}
+.qlist{display:grid;gap:14px}
+.qa{display:grid;gap:8px;min-width:0}
+.qa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qa-text{min-width:0}
+.ql{font-weight:600;color:var(--muted);margin-right:6px}
+.unit{color:var(--muted);font-weight:500}
+.work{font-family:var(--f-math);font-size:1.05rem;display:grid;gap:2px}
+
+/* buttons */
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.btn{font:600 1rem var(--f-body);border-radius:12px;padding:12px 22px;border:1.5px solid var(--accent);cursor:pointer;background:var(--surface);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.btn.check{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small-btn{font:500 .85rem var(--f-body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+.small-btn:hover{color:var(--ink)}
+.step:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* start */
+.hero{display:grid;gap:14px;padding-block:18px 26px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:.9rem}
+.field input{font:500 1.05rem var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.field input:focus{border-color:var(--accent);outline:none}
+.parts-list{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:p}
+.parts-list li{display:flex;gap:12px;align-items:baseline;counter-increment:p}
+.parts-list li::before{content:counter(p);font-family:var(--f-display);font-weight:800;color:var(--accent);width:1.2em;flex:none}
+.rules{display:grid;gap:10px}
+.preview-note{font-size:.9rem;border:1px dashed var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px}
+.ex code{font:600 1rem var(--f-body);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:2px 8px}
+
+/* feedback / results */
+.fb{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.92rem;display:grid;gap:8px;min-width:0}
+.fb b.fb-h{color:var(--bad)}
+.part-result{border-radius:12px;padding:12px 16px;font-weight:500;display:grid;gap:4px}
+.part-result.good{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.part-result.mixed{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.part-result strong{font-family:var(--f-display);font-size:1.25rem}
+.nav-hint{flex-basis:100%;text-align:right;font-size:.88rem;color:var(--muted)}
+table.scores{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.scores th,table.scores td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.scores th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.scores td.n{text-align:right;font-weight:600;white-space:nowrap}
+table.scores tr.total td{border-bottom:0;border-top:2px solid var(--ink);font-family:var(--f-display);font-weight:800;font-size:1.25rem}
+.scores-wrap{overflow-x:auto}
+.save{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-weight:500}
+.save.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.save.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.save.wait{color:var(--muted)}
+/* ordering, sorting and missed answers (blank answers pulse orange when Check answers is pressed) */
+.seq{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
+.seq li{counter-increment:s;display:flex;gap:10px;align-items:center;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;min-height:44px;font-family:var(--f-math);font-weight:600;font-size:1.1rem}
+.seq li::before{content:counter(s);font:800 .95rem var(--f-display);color:var(--accent);width:1.2em;flex:none}
+.seq li.filled{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.seq li.okc{border-color:var(--ok);background:var(--ok-soft)}
+.seq li.badc{border-color:var(--bad);background:var(--bad-soft)}
+.chip.used{opacity:.35}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.bin{border:1.5px dashed var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start;min-height:120px;cursor:pointer;background:var(--paper)}
+.bin h3{font-size:.95rem}
+.bin.ready{border-color:var(--accent);background:var(--accent-soft)}
+.bin .chips{gap:6px}
+.missing{border-color:var(--miss)!important;box-shadow:0 0 0 3px var(--miss-soft);animation:missPulse 1.1s ease-in-out infinite;border-radius:10px}
+input.box.missing,select.pick.missing{background:var(--miss-bg)}
+.chips.missing,.seq.missing,.graph-box.missing{outline:2px dashed var(--miss);outline-offset:4px}
+@keyframes missPulse{0%,100%{box-shadow:0 0 0 0 var(--miss-soft)}50%{box-shadow:0 0 0 7px var(--miss-soft)}}
+.nav-hint.miss{color:var(--miss);font-weight:600}
+.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.missing{box-shadow:0 0 0 4px var(--miss-soft)}}
+/* inputs at 16px or more so phones don't zoom in when a box is tapped */
+@media (pointer:coarse){
+  input.box,select.pick,.field input{font-size:16px}
+  .step{width:40px;height:40px;font-size:.95rem}
+  .chip{min-height:44px}
+  #resTable thead th .sortbtn{min-height:40px;padding:8px 6px;margin:-8px -6px}
+}
+.class-tag{display:inline-flex;gap:8px;align-items:center;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;align-self:end}
+
+/* live sending status (student) */
+.live-stat{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.live-stat.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.live-stat:empty{display:none}
+
+/* teacher screen */
+.link-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link-row input{flex:1 1 280px;min-width:0;font:500 1rem var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.copy-msg{font-size:.88rem;color:var(--ok);font-weight:600}
+.res-head{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.res-head h2{flex:1 1 auto}
+.counts{font-weight:600;font-variant-numeric:tabular-nums}
+.conn{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.conn .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.conn.live .dot{background:var(--ok)}
+.conn.wait .dot{background:var(--miss)}
+.conn.bad .dot{background:var(--bad)}
+.conn.bad{color:var(--bad)}
+.t-warn{color:var(--bad);font-weight:500}
+.linkbtn{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#tSaved h2{font-size:1.15rem;margin-top:8px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.saved-btn{display:grid;gap:2px;text-align:left;font:500 .95rem var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.saved-btn b{font-family:var(--f-display);font-size:1.1rem}
+.saved-btn:hover{border-color:var(--accent)}
+.res-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* Name column stays in view while the results table scrolls sideways on a narrow screen */
+table.res th:first-child,table.res td.name{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+/* Bigger tap targets on touch screens */
+table.res{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+table.res th,table.res td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.res th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.25}
+table.res th.pc,table.res td.pc{text-align:center;min-width:64px}
+table.res td.pc{font-weight:600;border-left:2px solid var(--surface)}
+table.res td.name{font-weight:600;min-width:120px;max-width:220px;overflow-wrap:break-word}
+#teacher.wrap{max-width:1180px}
+table.res td:last-child,table.res th:last-child{white-space:nowrap}
+table.res th .sortbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;border-radius:6px;padding:2px 4px;margin:-2px -4px}
+table.res th.pc .sortbtn{justify-content:center}
+table.res th .sortbtn:hover{color:var(--ink);background:var(--paper)}
+table.res th .sortbtn:focus-visible{outline:2px solid var(--accent, #2563eb);outline-offset:1px}
+table.res th .arrow{opacity:.35;font-size:.9em;letter-spacing:0}
+table.res th .arrow.on{opacity:1;color:var(--ink)}
+td.pc.g{background:var(--band-g);color:var(--band-g-ink)}
+td.pc.o{background:var(--band-o);color:var(--band-o-ink)}
+td.pc.r{background:var(--band-r);color:var(--band-r-ink)}
+td.status{white-space:nowrap}
+td.status.fin{color:var(--ok);font-weight:600}
+td.status.ended{color:var(--warn);font-weight:600}
+td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
+.empty{color:var(--muted);text-align:center;padding:26px 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:10px 14px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger.solid{background:var(--bad);color:var(--surface)}
+.print-title{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;background-image:none;color:#000}
+  body::before,.no-print,#app,#top{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{border:0;padding:0;background:#fff}
+  .print-title{display:block;font:700 16pt var(--f-display);margin-bottom:8px;color:#000}
+  table.res{font-size:9pt;color:#000;width:100%;table-layout:auto}
+  table.res th,table.res td{padding:5px 5px}
+  table.res th.pc,table.res td.pc{min-width:0}
+  table.res th{color:#333}
+  table.res th .arrow{display:none}
+  table.res th,table.res td{border-bottom:1px solid #bbb}
+  table.res td.pc{-webkit-print-color-adjust:exact;print-color-adjust:exact;border-left:2px solid #fff}
+  td.pc.g{background:#b7e1cd!important;color:#0f3d23}
+  td.pc.o{background:#fcd9a8!important;color:#5a3300}
+  td.pc.r{background:#f4c7c3!important;color:#5c1612}
+}
+/* ---------- Student top banner ----------
+   Laptop: one row (name · class, status, part circles, timer, End my task at the far right).
+   Phone: two compact rows. */
+.live-stat .ls-short{display:none}
+@media (min-width:561px) and (min-height:501px){
+  .top .bar{max-width:1240px;flex-wrap:nowrap;gap:12px}
+  .who{flex:0 1 auto}
+  .steps{flex-wrap:nowrap;flex:0 0 auto}
+  .live-stat{flex:0 0 auto}
+  .tr-end{flex-wrap:nowrap;flex:0 0 auto}
+  .btn.end-btn{white-space:nowrap}
+}
+/* narrower laptop: shrink slightly so it stays on one row (never shorten the wording) */
+@media (min-width:561px) and (max-width:1180px) and (min-height:501px){
+  .top .bar{gap:8px;padding-block:8px}
+  .who{font-size:.9rem}
+  .live-stat{font-size:.76rem;padding:3px 8px}
+  .steps{gap:4px}
+  .step{width:28px;height:28px;font-size:.8rem}
+  .timer{font-size:.85rem}
+  .tr-end{gap:8px}
+  .btn.end-btn{font-size:.8rem;padding:6px 10px;min-height:36px}
+}
+/* phone turned sideways: two compact rows */
+@media (max-height:500px) and (min-width:561px){
+  .top .bar{flex-wrap:wrap;row-gap:4px;padding-block:5px;gap:8px}
+  .steps{flex-wrap:nowrap}
+  .step{width:32px;height:32px}
+  .tr-end{flex-basis:100%;justify-content:flex-end;gap:10px}
+  .btn.end-btn{font-size:.78rem;padding:4px 10px;min-height:34px}
+  .timer{font-size:.85rem}
+}
+/* phone held upright: two compact rows; row 1 name, short status, circles; row 2 timer and End */
+@media (max-width:560px){
+  .top .bar{flex-wrap:wrap;gap:6px;row-gap:4px;padding-block:6px}
+  .who{flex:1 1 0;min-width:0;font-size:.88rem}
+  .live-stat{flex:0 0 auto;font-size:.72rem;padding:2px 7px;max-width:none}
+  .live-stat .ls-short{display:inline}
+  .live-stat .ls-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .steps{flex:0 0 auto;flex-wrap:nowrap;gap:4px}
+  .step{width:28px;height:28px;font-size:.8rem}
+  .tr-end{flex-basis:100%;width:auto;justify-content:space-between;gap:8px}
+  .timer{font-size:.82rem}
+  .btn.end-btn{font-size:.76rem;padding:4px 10px;min-height:34px}
+}
+/* upright phone: a long name wraps rather than being cut short */
+@media (max-width:560px){.who{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}}
+</style>
+</head>
+<body>
+
+<!-- ================= STUDENT PAGE ================= -->
+<header class="top" id="top" hidden>
+  <div class="bar">
+    <div class="who" id="who"></div>
+    <span class="live-stat" id="liveStat" role="status"></span>
+    <nav class="steps" id="steps" aria-label="Parts"></nav>
+    <div class="tr-end">
+      <div class="timer" id="timer" aria-live="off">0:00</div>
+      <button class="btn end-btn" id="endBtn" type="button" hidden>End my task, and send my scores</button>
+    </div>
+  </div>
+  <div class="end-confirm" id="endConfirm" role="alertdialog" aria-labelledby="endQ" hidden>
+    <p id="endQ"><strong>Are you sure? You can't go back.</strong></p>
+    <div class="end-btns"><button class="btn" id="endNo" type="button">Keep going</button><button class="btn primary" id="endYes" type="button">Yes</button></div>
+  </div>
+</header>
+
+<main class="wrap" id="app" hidden>
+  <section id="s-start" class="screen">
+    <div class="hero">
+      <h1>Quadratic Worded Problems Review</h1>
+      <p class="muted">About 20 minutes. There are six parts. <b>No calculator needed</b>: every answer works out to a whole number. Keep some paper handy for working. At the end of each part, press <b>Check answers</b> and read the feedback before you move on.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Your details</h2><p class="muted">Type your name so your teacher gets your results. If someone in your class has the same first name, add the first letter of your surname (e.g. Ava R).</p></div>
+      <form class="form" id="nameForm" autocomplete="off">
+        <div class="field"><label for="fn">First name</label><input id="fn" required maxlength="40"></div>
+        <div class="class-tag" id="classTag" hidden>Class: <span id="classShow"></span></div>
+        <div class="field" id="classField" hidden><label for="cl">Class</label><input id="cl" maxlength="20" placeholder="Year.Class (e.g. 9.1)"></div>
+      </form>
+      <ul class="parts-list" id="partsList"></ul>
+      <div class="rules">
+        <div class="key"><b>Numbers.</b> Type numbers only, without units. For a negative number, type a minus sign first, for example <span class="ex"><code>-3</code></span>.</div>
+        <div class="key"><b>Two answers.</b> When a question has two solutions, you can write them in either order.</div>
+        <div class="key"><b>Choosing.</b> Tap a button to choose an answer. Tap a different button to change your mind.</div>
+        <div class="key"><b>Plotting.</b> Tap or click the graph to plot a point. It snaps to the nearest grid position. Tap a point again to remove it.</div>
+        <div class="key"><b>Ordering and sorting.</b> Some questions ask you to put lines of working in order, or to tap an equation and then the box it belongs in.</div>
+      </div>
+      <p class="t-warn" id="doneMsg" role="alert" hidden>You have already submitted this task on this device. If you need another go, ask your teacher.</p>
+      <div class="nav"><span></span><button class="btn primary" id="startBtn" disabled>Start the task</button></div>
+    </div>
+  </section>
+
+  <div id="partHost"></div>
+
+  <section id="s-review" class="screen" hidden>
+    <div class="panel">
+      <div class="panel-head"><span class="eyebrow" id="revEyebrow">All parts checked</span><h2 id="revTitle">Ready to submit</h2>
+        <p class="muted" id="revSub">Here are your scores. Press Submit to send them to your teacher.</p></div>
+      <div class="scores-wrap"><table class="scores" id="scoreTable"></table></div>
+      <div class="save" id="saveStatus" role="status" hidden></div>
+      <div class="nav"><button class="btn" id="revBack">Back to Part 6</button><span style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn primary" id="submitBtn">Submit</button></span></div>
+    </div>
+  </section>
+
+  <div class="nav" id="partNav" hidden style="margin-top:16px">
+    <button class="btn" id="prevBtn">Back</button>
+    <span style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn check" id="checkBtn">Check answers</button>
+      <button class="btn primary" id="nextBtn">Next part</button>
+    </span>
+    <span class="nav-hint" id="navHint" aria-live="polite"></span>
+  </div>
+</main>
+
+<!-- ================= TEACHER SCREEN ================= -->
+<main class="wrap" id="teacher" hidden>
+  <section id="t-setup">
+    <div class="hero">
+      <h1>Quadratic Worded Problems Review</h1>
+      <p class="muted">Teacher screen. Start a class (or open a saved one), share the student link, and watch results arrive live on this screen.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Start a class</h2><p class="muted">Type your class, then press Start.</p></div>
+      <form class="form" id="tForm" autocomplete="off">
+        <div class="field"><label for="tcl">Class</label><input id="tcl" maxlength="20" placeholder="Year.Class (e.g. 9.1)"></div>
+      </form>
+      <p class="muted">Results stay on this laptop until you press <strong>Clear</strong>, or for 14 days after you start the class.<br>Results pass through Firebase and are deleted as soon as they arrive.</p>
+      <p class="muted" id="expiredMsg" role="status" hidden></p>
+      <div class="nav"><span></span><button class="btn primary" id="tStart" disabled>Start</button></div>
+      <div id="tSaved"></div>
+    </div>
+  </section>
+
+  <section id="t-live" hidden style="display:grid;gap:18px">
+    <div class="panel no-print">
+      <div class="nav"><button class="btn" id="tBack" type="button">← All classes</button></div>
+      <div class="panel-head"><span class="eyebrow">Student link</span><h2 id="tLinkTitle">Share this link with your class</h2>
+        <p class="muted">Display this link or paste it into Teams, Connect or OneNote. Keep this tab open during the lesson.</p></div>
+      <div class="link-row">
+        <input id="linkOut" readonly aria-label="Student link">
+        <button class="btn primary" id="copyBtn" type="button">Copy</button>
+        <span class="copy-msg" id="copyMsg" role="status"></span>
+      </div>
+      <p class="t-warn" id="tTaken" role="alert" hidden>This class's link belongs to another browser or laptop, so results can't come here. Open the class in the browser you started it in, or <button class="linkbtn" id="newRoomBtn" type="button">make a new link</button> (students would need the new link).</p>
+      <p class="t-warn" id="tOff" role="status" hidden>Can't reach Firebase (the live results service). Check this laptop is online. Results will arrive once it reconnects.</p>
+      <p class="muted" id="tLeft"></p>
+      <p class="muted">Next lesson, open this class again from your saved classes and share the same link.</p>
+    </div>
+
+    <div class="panel">
+      <div class="print-title" id="printTitle"></div>
+      <div class="res-head no-print">
+        <h2 id="tResTitle">Live results</h2>
+        <span class="counts" id="counts">0 students · 0 finished</span>
+        <span class="conn wait" id="conn" role="status"><span class="dot"></span><span id="connText">Connecting…</span></span>
+      </div>
+      <div class="res-wrap"><table class="res" id="resTable"></table></div>
+      <p class="empty no-print" id="emptyMsg">No students yet. Their names appear here as soon as they press Start.</p>
+      <div class="actions no-print">
+        <button class="btn" id="dlBtn" type="button">Download results</button>
+        <button class="btn" id="printBtn" type="button">Print</button>
+        <button class="btn danger" id="clearBtn" type="button">Clear</button>
+      </div>
+      <div class="confirm no-print" id="clearConfirm" hidden>
+        <span>Clear all results for this class? This cannot be undone. Download them first if you need them.</span>
+        <button class="btn danger solid" id="clearYes" type="button">Yes, clear</button>
+        <button class="btn" id="clearNo" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- Settings ---------- */
+const TASK_SLUG = "quadratics-worded-problems";       // also the GitHub repository name
+const TASK_TITLE = "Quadratic Worded Problems Review";
+const SUGGESTED_MINUTES = 20;
+const PART_NAMES = ["Reading the situation", "Finding the height", "Hitting the ground", "Reaching a height", "The quadratic formula", "Putting it together"];
+
+/* ---------- Which page: no room code = teacher screen; ?room=… = student page ---------- */
+const params = new URLSearchParams(location.search);
+const ROOM = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+const LINK_CLASS = (params.get("class") || "").trim().slice(0, 20);
+const MODE = ROOM ? "student" : "teacher";
+const $ = id => document.getElementById(id);
+
+/* ---------- Saved in this browser only (wrapped so blocked storage never breaks the page) ---------- */
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+// Results are kept in this browser for 14 days after a class is started (or until Clear).
+const DAY_MS = 24 * 60 * 60 * 1000;
+const KEEP_MS = 14 * DAY_MS;
+function purgeExpired() {
+  const gone = [];
+  try {
+    const now = Date.now();
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith(TASK_SLUG + ":room:")) {
+        const v = store.get(k);
+        if (!v || typeof v.created !== "number" || now - v.created > KEEP_MS) {
+          localStorage.removeItem(k);
+          if (MODE === "teacher") tFbDel(k.slice((TASK_SLUG + ":room:").length));
+          if (v && v.cls) gone.push(v.cls);
+        }
+      } else if (k.startsWith(TASK_SLUG + ":outbox:") || k.startsWith(TASK_SLUG + ":attempt:")) {
+        const v = store.get(k);
+        if (!v || typeof v.savedAt !== "number" || now - v.savedAt > KEEP_MS) localStorage.removeItem(k);
+      }
+    });
+    const cur = store.get(TASK_SLUG + ":current-room");
+    if (cur && !store.get(TASK_SLUG + ":room:" + cur)) localStorage.removeItem(TASK_SLUG + ":current-room");
+  } catch (e) {}
+  return gone;
+}
+// Live connection: Firebase Realtime Database over plain HTTPS, so results cross the staff and student
+// wireless networks. Students only drop their results in; this laptop reads them, then deletes them.
+const FB = { key: "AIzaSyB6j84RQmvP6kDgtduqy1A6cVq-6mCDUVI", db: "https://dw-maths-live-default-rtdb.asia-southeast1.firebasedatabase.app" };
+const FB_TASK = "qwpr";
+const FB_AUTH = "https://identitytoolkit.googleapis.com/v1/", FB_TOKEN = "https://securetoken.googleapis.com/v1/";
+function fbUrl(p, tok) { return FB.db + "/" + FB_TASK + "/" + p + ".json" + (tok ? "?auth=" + encodeURIComponent(tok) : ""); }
+async function fbReq(method, p, body, tok) {
+  const o = { method, cache: "no-store" }; if (body !== undefined) o.body = JSON.stringify(body);
+  const r = await fetch(fbUrl(p, tok), o);
+  if (!r.ok) { const e = new Error("fb " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+function fbMsg(d) { const p = JSON.stringify(d); return p.length < 5900 ? { p, t: Date.now() } : null; }
+const ID_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L
+function randCode(n) {
+  const r = new Uint32Array(n); let s = "";
+  try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < n; i++) r[i] = Math.floor(Math.random() * 1e9); }
+  for (let i = 0; i < n; i++) s += ID_ABC[r[i] % ID_ABC.length];
+  return s;
+}
+
+/* =====================================================================
+   TEACHER SCREEN
+   Each class is saved in this browser for 14 days (or until Clear), with its own link.
+   ===================================================================== */
+const CUR_KEY = TASK_SLUG + ":current-room";
+const roomKey = r => TASK_SLUG + ":room:" + r;
+const T_AUTH = TASK_SLUG + ":fb-auth", T_DEL = TASK_SLUG + ":fb-delete";
+let TS = null;                 // { room, cls, created, rows: { key: row } }
+let tRetry = 0, tTimer = null, tES = null, tTok = null, tTokExp = 0;
+
+function newRoomCode() { return randCode(6); }
+function saveTS() { if (!TS) return; store.set(roomKey(TS.room), TS); store.set(CUR_KEY, TS.room); }
+const nameKey = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+const pctNum = v => (typeof v === "number" ? Math.round(v * 100) : null);
+const band = p => (p === null ? "" : p >= 76 ? "g" : p >= 50 ? "o" : "r");
+const timeStr = ms => { try { return new Date(ms).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+const dateStr = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear(); };
+const dayStr = ms => { try { return new Date(ms).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }); } catch (e) { return ""; } };
+const daysLeft = v => Math.max(0, Math.ceil((v.created + KEEP_MS - Date.now()) / DAY_MS));
+const leftTxt = v => { const d = daysLeft(v); return d <= 1 ? "Removed within a day" : "Removed in " + d + " days"; };
+
+function studentLink() {
+  const base = (location.origin && location.origin !== "null" ? location.origin + location.pathname : location.href.split(/[?#]/)[0]);
+  return base + "?room=" + TS.room + "&class=" + encodeURIComponent(TS.cls);
+}
+function savedClasses() {
+  const out = [];
+  try { Object.keys(localStorage).forEach(k => { if (k.startsWith(TASK_SLUG + ":room:")) { const v = store.get(k); if (v && v.room && v.rows) out.push(v); } }); } catch (e) {}
+  return out.sort((a, b) => b.created - a.created);
+}
+function goneNote(gone) {
+  if (!gone.length) return;
+  const m = $("expiredMsg");
+  m.textContent = (gone.length === 1 ? "Class " + gone[0] + "'s results were" : "Classes " + gone.join(", ") + "' results were") + " removed automatically after 14 days.";
+  m.hidden = false;
+}
+
+function teacherInit() {
+  $("teacher").hidden = false;
+  goneNote(purgeExpired());
+  tFbDelRun();
+  setInterval(() => {
+    const gone = purgeExpired();
+    if (TS && !store.get(roomKey(TS.room))) { tStop(); TS = null; store.del(CUR_KEY); showSetup(); }
+    goneNote(gone); tFbDelRun();
+    if (TS) $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
+    else listSaved();
+  }, 60 * 1000);
+  const cur = store.get(CUR_KEY);
+  const saved = cur ? store.get(roomKey(cur)) : null;
+  if (saved && saved.room && saved.rows) { TS = saved; showLive(); } else showSetup();
+}
+function showSetup() {
+  $("t-setup").hidden = false; $("t-live").hidden = true;
+  $("tcl").value = ""; $("tStart").disabled = true;
+  listSaved();
+}
+function listSaved() {
+  const box = $("tSaved"), list = savedClasses();
+  box.replaceChildren();
+  if (!list.length) return;
+  box.appendChild(el("h2", { text: "Your saved classes" }));
+  const wrap = el("div", { class: "saved-list" });
+  list.forEach(v => {
+    const rows = Object.values(v.rows || {});
+    const nFin = rows.filter(r => r.finished).length;
+    const b = el("button", { type: "button", class: "saved-btn" }, [
+      el("b", { text: "Class " + v.cls }),
+      el("span", { text: rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished" }),
+      el("span", { class: "muted", text: "Started " + dayStr(v.created) + " · " + leftTxt(v) })]);
+    b.addEventListener("click", () => { TS = store.get(roomKey(v.room)) || v; $("expiredMsg").hidden = true; saveTS(); showLive(); });
+    wrap.appendChild(b);
+  });
+  box.appendChild(wrap);
+}
+$("tcl").addEventListener("input", () => $("tStart").disabled = !$("tcl").value.trim());
+$("tForm").addEventListener("submit", e => { e.preventDefault(); if ($("tcl").value.trim()) $("tStart").click(); });
+$("tStart").addEventListener("click", () => {
+  const cls = $("tcl").value.trim().slice(0, 20);
+  if (!cls) return;
+  TS = { room: newRoomCode(), cls, created: Date.now(), rows: {} };
+  $("expiredMsg").hidden = true;
+  saveTS(); showLive();
+});
+function showLive() {
+  $("t-setup").hidden = true; $("t-live").hidden = false;
+  $("linkOut").value = studentLink();
+  $("tLinkTitle").textContent = "Share this link with " + TS.cls;
+  $("tResTitle").textContent = "Live results · " + TS.cls;
+  $("printTitle").textContent = TASK_TITLE + " · " + TS.cls + " · " + new Date().toLocaleDateString("en-AU");
+  $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
+  $("tTaken").hidden = true; $("tOff").hidden = true;
+  renderTable();
+  tRetry = 0; tListen();
+  window.scrollTo(0, 0);
+}
+$("tBack").addEventListener("click", () => { tStop(); TS = null; store.del(CUR_KEY); showSetup(); window.scrollTo(0, 0); });
+$("copyBtn").addEventListener("click", () => {
+  const txt = $("linkOut").value, done = () => { $("copyMsg").textContent = "Copied"; setTimeout(() => $("copyMsg").textContent = "", 2500); };
+  const fallback = () => { const i = $("linkOut"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { $("copyMsg").textContent = "Select the link and copy it"; } };
+  try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+});
+
+function setConn(state, text) {
+  const c = $("conn");
+  c.className = "conn " + ({ live: "live", wait: "wait", bad: "bad" }[state] || "wait");
+  $("connText").textContent = text;
+  $("tOff").hidden = state !== "bad" || !$("tTaken").hidden;
+}
+// This laptop signs in to Firebase anonymously (no account needed), so only it can read and delete its classes' results.
+async function tAuth() {
+  if (tTok && Date.now() < tTokExp - 300000) return tTok;
+  const a = store.get(T_AUTH);
+  if (a && a.rt) {
+    const r = await fetch(FB_TOKEN + "token?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(a.rt) });
+    if (r.ok) { const j = await r.json(); tTok = j.id_token; tTokExp = Date.now() + (Number(j.expires_in) || 3600) * 1000; if (j.refresh_token && j.refresh_token !== a.rt) { a.rt = j.refresh_token; store.set(T_AUTH, a); } return tTok; }
+    if (r.status >= 500) throw new Error("auth " + r.status);
+  }
+  const r = await fetch(FB_AUTH + "accounts:signUp?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
+  if (!r.ok) throw new Error("auth " + r.status);
+  const j = await r.json(); store.set(T_AUTH, { rt: j.refreshToken, uid: j.localId });
+  tTok = j.idToken; tTokExp = Date.now() + (Number(j.expiresIn) || 3600) * 1000; return tTok;
+}
+function tStop() { clearTimeout(tTimer); if (tES) { try { tES.close(); } catch (e) {} tES = null; } }
+function tReply(room, dev, x) { const m = fbMsg(x); if (!m) return; tAuth().then(tok => fbReq("POST", room + "/out/" + dev, m, tok)).catch(() => {}); }
+const tSeen = {};
+function tHandle(room, key, msg) {
+  if (!msg || !TS || TS.room !== room || tSeen[key]) return;
+  tSeen[key] = 1;
+  let d = null; try { d = JSON.parse(msg.p); } catch (e) {}
+  const dev = d && typeof d.device === "string" && /^[A-Z2-9]{10}$/.test(d.device) ? d.device : null;
+  if (d && dev) onStudentData({ send: x => tReply(room, dev, x) }, d);
+  tAuth().then(tok => fbReq("DELETE", room + "/in/" + key, undefined, tok)).catch(() => { delete tSeen[key]; });
+}
+function tOnEv(es, room, e) {
+  if (es !== tES) return;
+  let v; try { v = JSON.parse(e.data); } catch (x) { return; }
+  if (!v) return;
+  const parts = String(v.path || "/").split("/").filter(Boolean);
+  if (!parts.length) { if (v.data && typeof v.data === "object") for (const k of Object.keys(v.data)) tHandle(room, k, v.data[k]); }
+  else if (parts.length === 1 && e.type === "put" && v.data && typeof v.data === "object") tHandle(room, parts[0], v.data);
+}
+async function tListen() {
+  tStop(); setConn("wait", "Connecting…");
+  if (!TS) return;
+  const room = TS.room;
+  try {
+    const tok = await tAuth(); if (!TS || TS.room !== room) return;
+    const a = store.get(T_AUTH) || {};
+    try { await fbReq("PUT", room + "/owner", a.uid, tok); }
+    catch (e) { if (e.status === 401 || e.status === 403) { $("tTaken").hidden = false; setConn("bad", "Not connected"); return; } throw e; }
+    if (!TS || TS.room !== room) return;
+    $("tTaken").hidden = true;
+    const es = new EventSource(fbUrl(room + "/in", tok)); tES = es;
+    es.addEventListener("open", () => { if (es !== tES) return; tRetry = 0; setConn("live", "Live: students can join"); });
+    es.addEventListener("put", e => tOnEv(es, room, e)); es.addEventListener("patch", e => tOnEv(es, room, e));
+    const again = d => { if (es !== tES) return; tStop(); setConn("bad", "Not connected. Trying again…"); tTimer = setTimeout(tListen, d); };
+    es.addEventListener("auth_revoked", () => { tTok = null; again(500); });
+    es.addEventListener("cancel", () => { tTok = null; again(3000); });
+    es.onerror = () => again(Math.min(30000, 2000 * Math.pow(2, tRetry++)));
+    tTimer = setTimeout(() => { if (es === tES) { tTok = null; tListen(); } }, Math.max(60000, tTokExp - Date.now() - 360000));
+  } catch (e) {
+    if (!TS || TS.room !== room) return;
+    setConn("bad", "Not connected. Trying again…");
+    tTimer = setTimeout(tListen, Math.min(30000, 2000 * Math.pow(2, tRetry++)));
+  }
+}
+window.addEventListener("online", () => { if (MODE === "teacher" && TS) { tRetry = 0; tListen(); } tFbDelRun(); });
+// Remove a class's data from Firebase (Clear, new link, or the 14-day removal); retried later if this laptop is offline.
+function tFbDel(room) { if (!room) return; const L = store.get(T_DEL) || []; if (L.indexOf(room) < 0) { L.push(room); store.set(T_DEL, L); } tFbDelRun(); }
+async function tFbDelRun() {
+  const L = store.get(T_DEL) || []; if (!L.length) return;
+  let tok; try { tok = await tAuth(); } catch (e) { return; }
+  const drop = room => { const M = (store.get(T_DEL) || []).filter(x => x !== room); if (M.length) store.set(T_DEL, M); else store.del(T_DEL); };
+  for (const room of L.slice()) {
+    try { await fbReq("DELETE", room, undefined, tok); drop(room); }
+    catch (e) { if (e.status === 401 || e.status === 403) drop(room); }
+  }
+}
+
+$("newRoomBtn").addEventListener("click", () => {
+  if (!TS) return;
+  const old = TS.room;
+  TS.room = newRoomCode();
+  store.del(roomKey(old)); tFbDel(old); saveTS();
+  showLive();
+});
+
+function onStudentData(conn, d) {
+  if (!d || d.type !== "progress" || !TS) return;
+  const name = String(d.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!name) return;
+  // One row per student: matched by device + name + attempt id (kept if the student reloads mid-task).
+  const dev = String(d.device || d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  const att = String(d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  const key = dev + "|" + nameKey(name) + "|" + att;
+  const now = Date.now();
+  let row = TS.rows[key];
+  if (!row) row = TS.rows[key] = { name, parts: [null, null, null, null, null, null], overall: null, finished: false, joined: now, submittedAt: null };
+  row.name = name;
+  (Array.isArray(d.parts) ? d.parts : []).slice(0, 6).forEach((v, i) => { if (typeof v === "number" && v >= 0 && v <= 1) row.parts[i] = v; });
+  if (typeof d.overall === "number" && d.overall >= 0 && d.overall <= 1) row.overall = d.overall;
+  if (d.finished && d.endedEarly) row.endedEarly = true;
+  if (d.finished) { row.finished = true; if (!row.submittedAt) row.submittedAt = typeof d.submittedAt === "number" ? d.submittedAt : now; }
+  row.updated = now;
+  saveTS(); renderTable();
+  try { conn.send({ type: "ack", id: d.id, seq: d.seq }); } catch (e) {}
+}
+
+// Sortable columns: 0 Name, 1-6 parts, 7 Overall, 8 Status, 9 Submitted.
+// First click ascending, next click descending, and so on. Blanks always go to the bottom.
+function tryNumbers(rows) {
+  const n = new Map(), by = {};
+  rows.slice().sort((a, b) => a.joined - b.joined).forEach(r => { const k = nameKey(r.name); by[k] = (by[k] || 0) + 1; n.set(r, by[k]); });
+  return n;
+}
+let TRY = new Map();
+const rowLabel = r => r.name;
+function sortKey(r, col) {
+  if (col === 0) return nameKey(r.name);
+  if (col >= 1 && col <= 6) return pctNum(r.parts[col - 1]);
+  if (col === 7) return pctNum(r.overall);
+  if (col === 8) return r.finished ? (r.endedEarly ? 1 : 2) : 0;
+  if (col === 9) return r.submittedAt || null;
+  return null;
+}
+function sortedRows() {
+  const rows = Object.values(TS.rows).sort((a, b) => a.joined - b.joined);
+  TRY = tryNumbers(rows);
+  const s = TS.sort;
+  if (!s || typeof s.col !== "number") return rows;
+  const dir = s.dir === "desc" ? -1 : 1;
+  return rows.map((r, i) => ({ r, i, k: sortKey(r, s.col) })).sort((a, b) => {
+    const an = a.k === null || a.k === undefined, bn = b.k === null || b.k === undefined;
+    if (an || bn) return an && bn ? a.i - b.i : an ? 1 : -1;
+    const c = typeof a.k === "string" ? a.k.localeCompare(b.k) : a.k - b.k;
+    return c ? c * dir : a.i - b.i;
+  }).map(x => x.r);
+}
+function sortBy(col) {
+  const s = TS.sort;
+  TS.sort = { col, dir: s && s.col === col && s.dir === "asc" ? "desc" : "asc" };
+  saveTS(); renderTable();
+  const b = document.querySelector('#resTable th button[data-col="' + col + '"]'); if (b) b.focus();
+}
+function sortTh(label, col, cls) {
+  const s = TS.sort, on = s && s.col === col;
+  const btn = el("button", { type: "button", class: "sortbtn", "data-col": String(col), title: "Sort by " + label }, [
+    el("span", { text: label }), el("span", { class: "arrow" + (on ? " on" : ""), "aria-hidden": "true", text: on ? (s.dir === "desc" ? "▼" : "▲") : "↕" })]);
+  btn.addEventListener("click", () => sortBy(col));
+  const th = el("th", cls ? { class: cls } : {}, [btn]);
+  th.setAttribute("aria-sort", on ? (s.dir === "desc" ? "descending" : "ascending") : "none");
+  return th;
+}
+
+function renderTable() {
+  const t = $("resTable"); t.replaceChildren();
+  const rows = sortedRows();
+  const head = el("tr", {}, [sortTh("Name", 0)]);
+  PART_NAMES.forEach((n, i) => head.appendChild(sortTh((i + 1) + " " + n, i + 1, "pc")));
+  head.append(sortTh("Overall", 7, "pc"), sortTh("Status", 8), sortTh("Submitted", 9));
+  t.appendChild(el("thead", {}, [head]));
+  const body = el("tbody");
+  rows.forEach(r => {
+    const tr = el("tr", {}, [el("td", { class: "name", text: rowLabel(r) })]);
+    const nd = r.finished && r.endedEarly; // ended early: parts never checked are "not done"
+    r.parts.forEach(v => { const p = pctNum(v); tr.appendChild(el("td", { class: "pc " + (p === null && nd ? "nd" : band(p)), text: p === null ? (nd ? "not done" : "") : p + "%" })); });
+    const o = pctNum(r.overall);
+    tr.appendChild(el("td", { class: "pc " + (o === null && nd ? "nd" : band(o)), text: o === null ? (nd ? "not done" : "") : o + "%" }));
+    tr.appendChild(el("td", { class: "status" + (nd ? " ended" : r.finished ? " fin" : ""), text: nd ? "Ended early" : r.finished ? "✓ finished" : "in progress" }));
+    tr.appendChild(el("td", { text: r.submittedAt ? timeStr(r.submittedAt) : "" }));
+    body.appendChild(tr);
+  });
+  t.appendChild(body);
+  // One row per student (two students with the same first name on different devices get separate rows).
+  const nFin = rows.filter(r => r.finished).length;
+  $("counts").textContent = rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished";
+  $("emptyMsg").hidden = rows.length > 0;
+}
+
+$("dlBtn").addEventListener("click", () => {
+  const rows = sortedRows();
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const header = ["Name", "Class"].concat(PART_NAMES.map((n, i) => "Part " + (i + 1) + " " + n + " (%)"), ["Overall (%)", "Status", "Time submitted"]);
+  const lines = [header.map(q).join(",")];
+  rows.forEach(r => {
+    const nd = r.finished && r.endedEarly;
+    const cells = [r.name, TS.cls].concat(r.parts.map(v => { const p = pctNum(v); return p === null ? (nd ? "not done" : "") : p; }));
+    const o = pctNum(r.overall);
+    cells.push(o === null ? (nd ? "not done" : "") : o, nd ? "Ended early" : r.finished ? "finished" : "in progress", r.submittedAt ? timeStr(r.submittedAt) : "");
+    lines.push(cells.map(q).join(","));
+  });
+  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: TASK_TITLE + " - " + TS.cls.replace(/[\\/:*?"<>|]/g, "-") + " - " + dateStr(Date.now()) + ".csv" });
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+$("printBtn").addEventListener("click", () => window.print());
+$("clearBtn").addEventListener("click", () => { $("clearConfirm").hidden = false; $("clearYes").focus(); });
+$("clearNo").addEventListener("click", () => { $("clearConfirm").hidden = true; });
+$("clearYes").addEventListener("click", () => { endClass(); });
+function endClass() {
+  $("clearConfirm").hidden = true;
+  tStop();
+  if (TS) { store.del(roomKey(TS.room)); tFbDel(TS.room); }
+  store.del(CUR_KEY); TS = null;
+  showSetup(); window.scrollTo(0, 0);
+}
+
+/* =====================================================================
+   STUDENT PAGE (the task)
+   ===================================================================== */
+/* ---------- Helpers ---------- */
+const MINUS = "−";
+function el(tag, attrs = {}, kids = []) {
+  const e = tag.startsWith("svg:") ? document.createElementNS("http://www.w3.org/2000/svg", tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v);
+  }
+  kids.forEach(k => e.appendChild(k)); return e;
+}
+function fbBox(html, extra) { const d = el("div", { class: "fb", html: '<div><b class="fb-h">Not quite.</b> ' + html + "</div>" }); if (extra) d.appendChild(extra); return d; }
+function setMark(qEl, score, max) {
+  qEl.classList.remove("ok", "bad", "part");
+  qEl.classList.add(score === max ? "ok" : score === 0 ? "bad" : "part");
+  qEl.querySelector(".q-mark").textContent = score + " / " + max;
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmt = v => { let r = Math.round(v * 100) / 100; if (r === 0) r = 0; return String(r).replace("-", MINUS); };
+function num(s) {
+  s = String(s || "").trim().replace(/\s+/g, "").replace(/,/g, "").replace(/[−–—]/g, "-");
+  if (!/^-?\d*\.?\d+$/.test(s)) return null;
+  return +s;
+}
+const numOK = (s, t) => { const v = num(s); return v !== null && Math.abs(v - t) < 1e-9; };
+
+/* ---------- State ---------- */
+let started = false, submitted = false, endedEarly = false, startTime = 0, endTime = 0, flagged = [];
+const checked = {};
+const isLocked = p => submitted || !!checked[p];
+const Q = [];
+const reg = item => (Q.push(item), item);
+let qn = 0;
+function qBlock(host, text, tag) {
+  const n = ++qn;
+  const q = el("div", { class: "q", html: `<div class="q-top"><span class="q-num">${n}</span><span>${text}</span>${tag ? `<span class="q-tag">${tag}</span>` : ""}<span class="q-mark"></span></div>` });
+  host.appendChild(q); return q;
+}
+function group(p, qEl, items) {
+  reg({ part: p, max: 0, mark: () => 0, answered: () => true,
+    annotate() { setMark(qEl, items.reduce((t, i) => t + i.mark(), 0), items.reduce((t, i) => t + i.max, 0)); } });
+}
+// Runs after a set of items has been marked; shows one feedback box if any are wrong.
+function afterItems(p, items, host, htmlFn) {
+  reg({ part: p, max: 0, mark: () => 0, answered: () => true,
+    annotate() { if (items.some(i => i.mark() < i.max)) host.appendChild(fbBox(htmlFn())); } });
+}
+
+/* ---------- Height–time graphs (first quadrant) ---------- */
+let chartUid = 0;
+function chart(o) {
+  const W = o.w || 400, H = o.h || 320;
+  const L = 44, R = 16, T = 16, B = 34;
+  const pw = W - L - R, ph = H - T - B;
+  const sx = x => L + (x - o.xmin) / (o.xmax - o.xmin) * pw;
+  const sy = y => T + ph - (y - o.ymin) / (o.ymax - o.ymin) * ph;
+  const id = "clip" + (++chartUid);
+  const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, class: "plot" + (o.tap ? " tap" : ""), role: "img", "aria-label": o.aria || "Graph" });
+  const defs = el("svg:defs"), cp = el("svg:clipPath", { id });
+  cp.appendChild(el("svg:rect", { x: L, y: T, width: pw, height: ph })); defs.appendChild(cp); svg.appendChild(defs);
+  svg.appendChild(el("svg:rect", { x: L, y: T, width: pw, height: ph, class: "pbg" }));
+  const nx = Math.round((o.xmax - o.xmin) / o.xstep), ny = Math.round((o.ymax - o.ymin) / o.ystep);
+  for (let i = 0; i <= nx; i++) { const x = sx(o.xmin + i * o.xstep); svg.appendChild(el("svg:line", { x1: x, y1: T, x2: x, y2: T + ph, class: "gl" })); }
+  for (let j = 0; j <= ny; j++) { const y = sy(o.ymin + j * o.ystep); svg.appendChild(el("svg:line", { x1: L, y1: y, x2: L + pw, y2: y, class: "gl" })); }
+  svg.appendChild(el("svg:rect", { x: L, y: T, width: pw, height: ph, class: "frame" }));
+  for (let i = 0; i <= nx; i++) if (i % (o.xlabEvery || 1) === 0) { const v = o.xmin + i * o.xstep; svg.appendChild(el("svg:text", { x: sx(v), y: T + ph + 17, class: "tk", "text-anchor": "middle", text: fmt(v) })); }
+  for (let j = 0; j <= ny; j++) if (j % (o.ylabEvery || 1) === 0) { const v = o.ymin + j * o.ystep; svg.appendChild(el("svg:text", { x: L - 6, y: sy(v) + 4, class: "tk", "text-anchor": "end", text: fmt(v) })); }
+  svg.appendChild(el("svg:line", { x1: L, y1: sy(o.ymin), x2: L + pw, y2: sy(o.ymin), class: "ax" }));
+  svg.appendChild(el("svg:line", { x1: L, y1: T, x2: L, y2: T + ph, class: "ax" }));
+  svg.appendChild(el("svg:text", { x: L + pw, y: T + ph + 31, class: "tt", "text-anchor": "end", text: o.xl || "t (seconds)" }));
+  svg.appendChild(el("svg:text", { x: L + 6, y: T + 13, class: "tt", text: o.yl || "h (metres)" }));
+  const lines = el("svg:g", { "clip-path": `url(#${id})` }), pts = el("svg:g"), over = el("svg:g");
+  svg.append(lines, pts, over);
+  const C = {
+    svg, sx, sy, lines, pts, over, o,
+    inv(cx, cy) {
+      const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
+      const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (q.x < L - 14 || q.x > L + pw + 14 || q.y < T - 14 || q.y > T + ph + 14) return null;
+      return { x: o.xmin + (q.x - L) / pw * (o.xmax - o.xmin), y: o.ymin + (T + ph - q.y) / ph * (o.ymax - o.ymin) };
+    },
+    snapped(d, stx, sty) { return [clamp(Math.round(d.x / stx) * stx, o.xmin, o.xmax), clamp(Math.round(d.y / sty) * sty, o.ymin, o.ymax)]; },
+    dot(g, x, y, cls, r) { g.appendChild(el("svg:circle", { cx: sx(x), cy: sy(y), r: r || 5.5, class: cls })); },
+    curve(g, f, x0, x1, cls) {
+      const arr = []; for (let i = 0; i <= 200; i++) { const x = x0 + (x1 - x0) * i / 200; arr.push(sx(x) + "," + sy(clamp(f(x), o.ymin - 50, o.ymax + 50))); }
+      g.appendChild(el("svg:polyline", { points: arr.join(" "), class: cls || "curve" }));
+    },
+    hline(g, y, cls) { g.appendChild(el("svg:line", { x1: L, y1: sy(y), x2: L + pw, y2: sy(y), class: cls })); },
+    vline(g, x, cls) { g.appendChild(el("svg:line", { x1: sx(x), y1: T, x2: sx(x), y2: T + ph, class: cls })); },
+    label(g, x, y, t, dx, dy, anchor) { g.appendChild(el("svg:text", { x: sx(x) + (dx || 0), y: sy(y) + (dy || 0), class: "lab", "text-anchor": anchor || "start", text: t })); }
+  };
+  if (o.tap) svg.addEventListener("click", e => { const d = C.inv(e.clientX, e.clientY); if (d) o.tap(d); });
+  return C;
+}
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+
+/* ---------- Tap-to-plot widget ---------- */
+function plotWidget(p, host, cfg) {
+  const st = { pts: [], marked: false };
+  let msg = "";
+  const C = chart({ ...cfg.chart, tap: d => {
+    if (isLocked(p)) return;
+    msg = "";
+    const [x, y] = C.snapped(d, cfg.snapX, cfg.snapY);
+    if (cfg.given.some(g => near(g[0], x) && near(g[1], y))) { msg = "That point is already plotted."; render(); return; }
+    const i = st.pts.findIndex(q => near(q[0], x) && near(q[1], y));
+    if (i >= 0) st.pts.splice(i, 1);
+    else if (st.pts.length < cfg.target.length) st.pts.push([x, y]);
+    else msg = `You have plotted ${cfg.target.length} points. Tap one of your points to remove it.`;
+    render();
+  } });
+  const status = el("p", { class: "status", "aria-live": "polite" });
+  const clr = el("button", { class: "small-btn", type: "button", text: "Clear my points" });
+  clr.addEventListener("click", () => { if (isLocked(p)) return; st.pts = []; msg = ""; render(); });
+  const gbox = el("div", { class: "graph-box" }, [C.svg]);
+  host.append(el("div", { class: "toolbar" }, [clr]), gbox, status);
+  const isTarget = q => cfg.target.some(t => near(t[0], q[0]) && near(t[1], q[1]));
+  function render() {
+    C.pts.replaceChildren(); C.lines.replaceChildren();
+    if (st.marked && cfg.curve) C.curve(C.lines, cfg.curve, cfg.from, cfg.to);
+    cfg.given.forEach(([x, y]) => C.dot(C.pts, x, y, "pt given"));
+    st.pts.forEach(q => C.dot(C.pts, q[0], q[1], "pt" + (st.marked ? (isTarget(q) ? " okc" : " badc") : "")));
+    if (st.marked) cfg.target.filter(t => !st.pts.some(q => near(q[0], t[0]) && near(q[1], t[1]))).forEach(t => C.dot(C.pts, t[0], t[1], "ring", 9));
+    status.textContent = msg || `Points plotted: ${st.pts.length} of ${cfg.target.length}`;
+  }
+  render();
+  return reg({ part: p, max: cfg.target.length,
+    mark: () => st.pts.filter(isTarget).length,
+    answered: () => st.pts.length === cfg.target.length, blank: () => [gbox],
+    annotate() {
+      st.marked = true; render(); clr.hidden = true;
+      if (st.pts.some(q => !isTarget(q))) host.appendChild(fbBox(cfg.ptFb + "<br>The dashed green circles show the correct positions."));
+    } });
+}
+
+/* ---------- Put-in-order widget ---------- */
+// steps are in the correct order; shown is the order the buttons appear in.
+function orderWidget(p, host, steps, shown, fbHtml) {
+  let picked = [];
+  host.appendChild(el("p", { class: "tip", html: "Tap the lines in the order you would write them. Tap a line again to take it out." }));
+  const pool = el("div", { class: "chips" });
+  const btns = shown.map(i => {
+    const b = el("button", { type: "button", class: "chip m-chip", text: steps[i] });
+    b.addEventListener("click", () => { if (isLocked(p)) return; const k = picked.indexOf(i); if (k >= 0) picked.splice(k, 1); else picked.push(i); render(); });
+    pool.appendChild(b); return [b, i];
+  });
+  const seq = el("ol", { class: "seq", "aria-label": "Your working, in order" });
+  const lis = steps.map(() => { const li = el("li"); seq.appendChild(li); return li; });
+  host.append(pool, seq);
+  function render() {
+    btns.forEach(([b, i]) => { b.classList.toggle("used", picked.includes(i)); b.setAttribute("aria-pressed", picked.includes(i)); });
+    lis.forEach((li, k) => { li.textContent = picked[k] !== undefined ? steps[picked[k]] : ""; li.classList.toggle("filled", picked[k] !== undefined); });
+  }
+  render();
+  return reg({ part: p, max: steps.length,
+    mark: () => picked.filter((i, k) => i === k).length,
+    answered: () => picked.length === steps.length, blank: () => [seq],
+    annotate(s) {
+      lis.forEach((li, k) => li.classList.add(picked[k] === k ? "okc" : "badc"));
+      if (s < steps.length) host.appendChild(fbBox(fbHtml + "<div class='work'>" + steps.map((t, k) => (k + 1) + ". " + t).join("<br>") + "</div>"));
+    } });
+}
+
+/* ---------- Sort-into-bins widget ---------- */
+// items: [text, correct bin index, reason]
+function sortWidget(p, host, bins, items) {
+  const place = items.map(() => null); let sel = null;
+  host.appendChild(el("p", { class: "tip", html: "Tap an equation, then tap the box it belongs in. Tap it again to move it." }));
+  const pool = el("div", { class: "chips" });
+  const binEls = bins.map((name, b) => {
+    const area = el("div", { class: "chips" });
+    const box = el("div", { class: "bin", role: "button", tabindex: "0", "aria-label": "Put the chosen equation in: " + name }, [el("h3", { text: name }), area]);
+    const drop = () => { if (isLocked(p) || sel === null) return; place[sel] = b; sel = null; render(); };
+    box.addEventListener("click", drop);
+    box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(); } });
+    return [box, area];
+  });
+  const chips = items.map(([t], i) => {
+    const c = el("button", { type: "button", class: "chip m-chip", text: t, "aria-pressed": "false" });
+    c.addEventListener("click", e => { e.stopPropagation(); if (isLocked(p)) return; sel = sel === i ? null : i; render(); });
+    return c;
+  });
+  host.append(pool, el("div", { class: "bins" }, binEls.map(b => b[0])));
+  function render() {
+    chips.forEach((c, i) => { (place[i] === null ? pool : binEls[place[i]][1]).appendChild(c); c.setAttribute("aria-pressed", sel === i); });
+    binEls.forEach(([box]) => box.classList.toggle("ready", sel !== null));
+    pool.hidden = place.every(v => v !== null);
+  }
+  render();
+  const its = items.map(([, ans], i) => reg({ part: p, max: 1, mark: () => place[i] === ans ? 1 : 0, answered: () => place[i] !== null, blank: () => [chips[i]],
+    annotate(s) { chips[i].classList.add(s ? "should" : "wrong"); } }));
+  afterItems(p, its, host, () => "Check the red ones:<div class='work'>" + items.filter((it, i) => place[i] !== it[1]).map(([t, , why]) => t + ": " + why).join("<br>") + "</div>");
+  return its;
+}
+
+/* ---------- Answer widgets ---------- */
+function choice(p, host, opts, ans, mathy) {
+  let v = null;
+  const box = el("div", { class: "chips" });
+  const btns = opts.map(o => {
+    const b = el("button", { type: "button", class: "chip" + (mathy ? " m-chip" : ""), "aria-pressed": "false", text: o });
+    b.addEventListener("click", () => { if (isLocked(p)) return; v = o; btns.forEach(([bb, vv]) => bb.setAttribute("aria-pressed", vv === v)); });
+    box.appendChild(b); return [b, o];
+  });
+  host.appendChild(box);
+  return {
+    box, ok: () => v === ans, answered: () => v !== null,
+    annotate() { btns.forEach(([b, val]) => { if (val === ans) b.classList.add("should"); else if (val === v) b.classList.add("wrong"); }); }
+  };
+}
+function choiceItem(p, host, opts, ans, fbHost, fbHtml, mathy) {
+  const c = choice(p, host, opts, ans, mathy);
+  return reg({ part: p, max: 1, mark: () => c.ok() ? 1 : 0, answered: c.answered, blank: () => [c.box],
+    annotate(s) { c.annotate(); if (!s && fbHtml && fbHost) fbHost.appendChild(fbBox(fbHtml)); } });
+}
+function numInput(label, ph) { return el("input", { class: "box", inputmode: "text", autocomplete: "off", placeholder: ph || "", "aria-label": label }); }
+function numItem(p, input, target, fbHost, fbHtml) {
+  return reg({ part: p, max: 1, mark: () => numOK(input.value, target) ? 1 : 0, answered: () => input.value.trim() !== "", blank: () => [input],
+    annotate(s) { input.classList.add(s ? "okc" : "badc"); if (!s && fbHtml && fbHost) fbHost.appendChild(fbBox(fbHtml)); } });
+}
+// Two solutions that can go in either order. One mark for each correct solution.
+function rootsItem(p, a, b, r, fbHost, fbHtml) {
+  const score = () => Math.max((numOK(a.value, r[0]) ? 1 : 0) + (numOK(b.value, r[1]) ? 1 : 0), (numOK(a.value, r[1]) ? 1 : 0) + (numOK(b.value, r[0]) ? 1 : 0));
+  return reg({ part: p, max: 2, mark: score, answered: () => a.value.trim() !== "" && b.value.trim() !== "", blank: () => [a, b].filter(i => i.value.trim() === ""),
+    annotate(s) {
+      const okA = r.some(x => numOK(a.value, x)), okB = r.some(x => numOK(b.value, x)) && !(okA && r[0] !== r[1] && num(a.value) === num(b.value));
+      a.classList.add(okA ? "okc" : "badc"); b.classList.add(okB ? "okc" : "badc");
+      if (s < 2 && fbHost && fbHtml) fbHost.appendChild(fbBox(fbHtml));
+    } });
+}
+function rootsRow(host, lead, label, v) {
+  v = v || "t";
+  const a = numInput(label + ": first solution"), b = numInput(label + ": second solution");
+  host.appendChild(el("div", { class: "qa-row" }, [el("span", { class: "qa-text", html: lead }), el("span", { class: "m", text: v + " =" }), a, el("span", { class: "unit", text: "or" }), el("span", { class: "m", text: v + " =" }), b]));
+  return [a, b];
+}
+// One labelled input on a row: lead text, optional "t =" prefix, box, unit.
+function oneRow(host, lead, pre, unit, label) {
+  const i = numInput(label || lead.replace(/<[^>]+>/g, ""));
+  const kids = [el("span", { class: "qa-text", html: lead })];
+  if (pre) kids.push(el("span", { class: "m", text: pre }));
+  kids.push(i);
+  if (unit) kids.push(el("span", { class: "unit", text: unit }));
+  host.appendChild(el("div", { class: "qa-row" }, kids));
+  return i;
+}
+const qa = host => { const w = el("div", { class: "qa" }); host.appendChild(w); return w; };
+const ql = k => `<span class="ql">${String.fromCharCode(97 + k)})</span>`;
+
+/* ---------- Parts ---------- */
+const PARTS = [
+  { name: "Reading the situation", eyebrow: "What is the question asking?" },
+  { name: "Finding the height", eyebrow: "Substitute the time" },
+  { name: "Hitting the ground", eyebrow: "Solve h = 0" },
+  { name: "Reaching a height", eyebrow: "Rearrange · factorise · solve" },
+  { name: "The quadratic formula", eyebrow: "When it won't factorise easily" },
+  { name: "Putting it together", eyebrow: "Full worded problems" }
+];
+function partPanel(p) {
+  const P = PARTS[p - 1];
+  $("partsList").appendChild(el("li", { text: P.name }));
+  const sec = el("section", { id: "s-" + p, class: "screen", hidden: "" });
+  const panel = el("div", { class: "panel" });
+  panel.appendChild(el("div", { class: "panel-head", html: `<span class="eyebrow">Part ${p} of ${PARTS.length} · ${P.eyebrow}</span><h2>${P.name}</h2>` }));
+  sec.appendChild(panel); $("partHost").appendChild(sec);
+  return panel;
+}
+function finishPanel(p, panel) {
+  panel.appendChild(el("div", { class: "part-result", id: "res-" + p, hidden: "" }));
+  const firstQ = panel.querySelector(".q"); if (firstQ) firstQ.style.cssText = "border-top:0;padding-top:0";
+}
+
+/* ===== PART 1: reading the situation ===== */
+(() => {
+  const p = 1, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "ctx", html: "<p>A ball is thrown straight up from the ground. Its height <span class='m'>h</span> metres after <span class='m'>t</span> seconds is <span class='m'>h = 20t − 5t²</span>.</p>" }));
+
+  const q1 = qBlock(panel, "Use the graph to answer each question.", "Read the graph");
+  const f = t => 20 * t - 5 * t * t;
+  const C = chart({ xmin: 0, xmax: 5, xstep: 1, ymin: 0, ymax: 25, ystep: 5, aria: "Graph of h = 20t − 5t² from t = 0 to t = 4, with a dashed line at h = 15" });
+  C.hline(C.lines, 15, "axl");
+  C.curve(C.lines, f, 0, 4);
+  [[1, 15], [3, 15], [2, 20], [4, 0], [0, 0]].forEach(([x, y]) => C.dot(C.pts, x, y, "kp", 5));
+  C.label(C.over, 4.95, 15, "h = 15", 0, -7, "end");
+  const right = el("div", { class: "qlist" });
+  q1.appendChild(el("div", { class: "graph-row" }, [el("div", { class: "graph-box" }, [C.svg]), right]));
+  const i1 = [];
+  const wa = qa(right);
+  i1.push(numItem(p, oneRow(wa, ql(0) + "The ball lands at", "t =", "s", "Time the ball lands"), 4, wa, "The ball is back on the ground when <b>h = 0</b>. The curve meets the t-axis again at <b>t = 4</b>."));
+  const wb = qa(right);
+  const mh = oneRow(wb, ql(1) + "Greatest height:", "h =", "m", "Greatest height");
+  const mt = oneRow(wb, "It reaches this height at", "t =", "s", "Time of greatest height");
+  const ib = [numItem(p, mh, 20, null, null), numItem(p, mt, 2, null, null)];
+  afterItems(p, ib, wb, () => "The highest point (the vertex) is at <b>(2, 20)</b>: a height of <b>20 m</b> after <b>2 seconds</b>.");
+  i1.push(...ib);
+  const wc = qa(right);
+  wc.appendChild(el("span", { html: ql(2) + "The ball is 15 m high when:" }));
+  const [c1, c2] = rootsRow(wc, "", "Times at 15 m");
+  i1.push(rootsItem(p, c1, c2, [1, 3], wc, "The dashed line h = 15 crosses the curve twice: at <b>t = 1</b> and <b>t = 3</b>."));
+  const wd = qa(right);
+  wd.appendChild(el("span", { html: ql(3) + "Why are there <b>two</b> times for 15 m?" }));
+  i1.push(choiceItem(p, wd, ["Once on the way up, once on the way down", "The ball is thrown twice", "One of the answers must be wrong"],
+    "Once on the way up, once on the way down", wd, "The ball passes 15 m going <b>up</b> (t = 1) and again coming <b>down</b> (t = 3). Both answers make sense."));
+  group(p, q1, i1);
+
+  const q2 = qBlock(panel, "Every worded question is really asking you to do one of four things. Choose the method for each question.", "Choose");
+  const bank = ["Substitute the time for t", "Set h = 0 and solve", "Set h equal to that height and solve", "Find the vertex (turning point)"];
+  q2.appendChild(el("div", { class: "bank", html: bank.map(w => "<span>" + w + "</span>").join("") }));
+  const S = [["How high is the ball after 1 second?", bank[0]], ["When does the ball land?", bank[1]], ["When is the ball 15 m high?", bank[2]], ["What is the greatest height the ball reaches?", bank[3]]];
+  const sels = S.map(([text, ans], k) => {
+    const row = el("div", { class: "sent" }, [el("span", { class: "ql", text: String.fromCharCode(97 + k) + ")" }), el("span", { text: text })]);
+    const sel = el("select", { class: "pick", "aria-label": text });
+    sel.appendChild(el("option", { value: "", text: "choose…" }));
+    bank.forEach(w => sel.appendChild(el("option", { value: w, text: w })));
+    row.appendChild(sel); q2.appendChild(row);
+    return [sel, ans, text];
+  });
+  const i2 = sels.map(([sel, ans]) => reg({ part: p, max: 1, mark: () => sel.value === ans ? 1 : 0, answered: () => sel.value !== "", blank: () => [sel],
+    annotate(s) { sel.classList.add(s ? "okc" : "badc"); } }));
+  afterItems(p, i2, q2, () => "The correct methods are:<br>" + sels.filter(([sel, a]) => sel.value !== a).map(([, a, t]) => `${t} <b>${a}</b>`).join("<br>"));
+  group(p, q2, i2);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 2: finding the height ===== */
+(() => {
+  const p = 2, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "key", html: "<b>Order of operations:</b> square the time <b>first</b>, then multiply. For t = 3: <span class='m'>5t² = 5 × 3² = 5 × 9 = 45</span>, not (5 × 3)² = 225." }));
+
+  const f = t => 80 - 5 * t * t, TS = [0, 1, 2, 3, 4];
+  const q1 = qBlock(panel, "A stone is dropped from a bridge 80 m above a river. Its height after <span class='m'>t</span> seconds is <span class='m'>h = 80 − 5t²</span>. Complete the table.", "Calculate");
+  const t = el("table", { class: "tw" });
+  const rx = el("tr", {}, [el("th", { text: "t" })]), ry = el("tr", {}, [el("th", { text: "h" })]);
+  const cells = [];
+  TS.forEach(x => {
+    rx.appendChild(el("td", { text: fmt(x) }));
+    const td = el("td");
+    if (x === 0) td.textContent = fmt(f(x));
+    else { const i = numInput("h when t is " + x); td.appendChild(i); cells.push([x, i]); }
+    ry.appendChild(td);
+  });
+  t.append(rx, ry); q1.appendChild(el("div", { class: "tw-wrap" }, [t]));
+  const i1 = cells.map(([x, i]) => numItem(p, i, f(x), null, null));
+  afterItems(p, i1, q1, () => "Check the red boxes:<div class='work'>" + cells.filter(([x, i]) => !numOK(i.value, f(x))).map(([x]) => `t = ${x}: 80 ${MINUS} 5 × ${x}² = 80 ${MINUS} 5 × ${x * x} = 80 ${MINUS} ${5 * x * x} = <b>${f(x)}</b>`).join("<br>") + "</div>");
+  const w1 = qa(q1);
+  i1.push(numItem(p, oneRow(w1, "From your table, the stone hits the water after", "t =", "s", "Time the stone hits the water"), 4, w1, "The stone hits the water when <b>h = 0</b>. In the table, h = 0 when <b>t = 4</b>."));
+  group(p, q1, i1);
+
+  const qp = qBlock(panel, "The point (0, 80) is plotted for you (grey). Plot the other <b>four</b> points from your table to show the stone's fall.", "Tap to plot");
+  qp.appendChild(el("p", { class: "tip", html: "Go <b>across</b> to the time first, then <b>up</b> to the height. Each small square on the height axis is 5 m." }));
+  plotWidget(p, qp, {
+    chart: { xmin: 0, xmax: 5, xstep: 1, ymin: 0, ymax: 90, ystep: 5, ylabEvery: 2, h: 360, aria: "Grid for plotting height against time for the stone" },
+    given: [[0, 80]], target: [1, 2, 3, 4].map(x => [x, f(x)]), snapX: 1, snapY: 5, curve: f, from: 0, to: 4,
+    ptFb: "The points are (1, 75), (2, 60), (3, 35) and (4, 0). Notice the stone falls faster and faster: 5 m, then 15 m, then 25 m, then 35 m."
+  });
+  group(p, qp, Q.slice(-1));
+
+  const q2 = qBlock(panel, "A ball's height is <span class='m'>h = 16t − 4t²</span>. Find its height after 3 seconds.", "Substitute");
+  const w2 = qa(q2);
+  const i2 = numItem(p, oneRow(w2, "", "h =", "m", "Height after 3 seconds"), 12, w2, "h = 16 × 3 − 4 × 3² = 48 − 4 × 9 = 48 − 36 = <b>12 m</b>.");
+  group(p, q2, [i2]);
+
+  const q3 = qBlock(panel, "Sam works out the height of the stone after 2 seconds and writes <span class='m'>h = 80 − 5 × 2² = 80 − 100 = −20</span>. What went wrong?", "Spot the mistake");
+  const fb3 = el("div");
+  const i3 = choiceItem(p, q3, [
+    "Sam squared 5 × 2 instead of only the 2. It should be 80 − 20 = 60.",
+    "Sam should have done 80 − 5 first, then squared.",
+    "Nothing. The stone is 20 m under the water."
+  ], "Sam squared 5 × 2 instead of only the 2. It should be 80 − 20 = 60.", fb3,
+    "Only the t is squared: 5 × 2² = 5 × 4 = 20, so h = 80 − 20 = <b>60 m</b>. A negative height should warn you something went wrong.");
+  q3.appendChild(fb3);
+  group(p, q3, [i3]);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 3: hitting the ground ===== */
+(() => {
+  const p = 3, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "key", html: "<b>On the ground means h = 0.</b> Take out the common factor, then use the null factor law." }));
+
+  const q1 = qBlock(panel, "A ball is thrown up from the ground. Its height is <span class='m'>h = 16t − 4t²</span>. Find when it is on the ground.", "With steps");
+  const list = el("div", { class: "qlist" }); q1.appendChild(list);
+  const s1 = qa(list); s1.appendChild(el("span", { html: "<b>Step 1.</b> Fully factorise <span class='m'>16t − 4t²</span>." }));
+  const i1 = [choiceItem(p, s1, ["4t(4 − t)", "4t(t − 4)", "4(4t − t)", "t(16 − t)"], "4t(4 − t)", s1,
+    "The highest common factor of 16t and 4t² is <b>4t</b>. 16t ÷ 4t = 4 and 4t² ÷ 4t = t, so 16t − 4t² = <b>4t(4 − t)</b>.", true)];
+  const s2 = qa(list); s2.appendChild(el("span", { html: "<b>Step 2.</b> Solve <span class='m'>4t(4 − t) = 0</span>." }));
+  const [a, b] = rootsRow(s2, "", "Solutions of 4t(4 − t) = 0");
+  i1.push(rootsItem(p, a, b, [0, 4], s2, "4t = 0 gives <b>t = 0</b>, and 4 − t = 0 gives <b>t = 4</b>."));
+  const s3 = qa(list); s3.appendChild(el("span", { html: "<b>Step 3.</b> What does <span class='m'>t = 0</span> tell you?" }));
+  i1.push(choiceItem(p, s3, ["The moment it is thrown, from the ground", "The moment it lands", "It is a mistake and should be ignored"],
+    "The moment it is thrown, from the ground", s3, "At t = 0 the ball has not left the ground yet. It lands at <b>t = 4</b>."));
+  group(p, q1, i1);
+
+  const q2 = qBlock(panel, "A rock falls from a cliff 45 m high. Its height is <span class='m'>h = 45 − 5t²</span>. When does it hit the ground?", "Solve");
+  q2.appendChild(el("p", { class: "tip", html: "Set h = 0, move the t² term across, then divide: <span class='m'>5t² = 45</span>, so <span class='m'>t² = ?</span>" }));
+  const w2 = qa(q2);
+  const [c1, c2] = rootsRow(w2, "Both solutions of <span class='m'>45 − 5t² = 0</span>:", "Solutions of 45 − 5t² = 0");
+  const i2 = [rootsItem(p, c1, c2, [3, -3], w2, "5t² = 45, so t² = 9, which gives <b>t = 3 or t = −3</b>. Remember a square root has a positive and a negative answer.")];
+  const w3 = qa(q2); w3.appendChild(el("span", { text: "So the rock hits the ground after:" }));
+  i2.push(choiceItem(p, w3, ["3 seconds", "−3 seconds", "Both"], "3 seconds", w3, "Time can't be negative here: t = −3 would be <b>before</b> the rock fell. Reject it. The rock lands after <b>3 seconds</b>."));
+  group(p, q2, i2);
+
+  const q3 = qBlock(panel, "A golf ball's height is <span class='m'>h = −t(t − 8)</span>. How long until it hits the ground?", "Solve");
+  const w4 = qa(q3);
+  const i3 = numItem(p, oneRow(w4, "", "t =", "s", "Time the golf ball lands"), 8, w4, "It's already factorised. −t = 0 gives t = 0 (when it is hit) and t − 8 = 0 gives <b>t = 8</b>, when it lands.");
+  group(p, q3, [i3]);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 4: reaching a height ===== */
+(() => {
+  const p = 4, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "key", html: "<b>To find when it reaches a height:</b> set h equal to the height, move everything to one side so it equals 0, divide by any common factor, then factorise." }));
+
+  const q1 = qBlock(panel, "The ball from Part 3 has height <span class='m'>h = 16t − 4t²</span>. When is it 12 m high?", "With steps");
+  const list = el("div", { class: "qlist" }); q1.appendChild(list);
+  const s1 = qa(list); s1.appendChild(el("span", { html: "<b>Step 1.</b> <span class='m'>16t − 4t² = 12</span>. Which equation is this rearranged to equal 0?" }));
+  const i1 = [choiceItem(p, s1, ["4t² − 16t + 12 = 0", "4t² − 16t − 12 = 0", "4t² + 16t + 12 = 0"], "4t² − 16t + 12 = 0", s1,
+    "Add 4t² to both sides and subtract 16t: 0 = 4t² − 16t + 12. Every term changes sign when it moves across.", true)];
+  const s2 = qa(list); s2.appendChild(el("span", { html: "<b>Step 2.</b> Divide every term by 4." }));
+  i1.push(choiceItem(p, s2, ["t² − 4t + 3 = 0", "t² − 16t + 12 = 0", "t² − 4t + 12 = 0"], "t² − 4t + 3 = 0", s2,
+    "Divide <b>every</b> term: 4t² ÷ 4 = t², 16t ÷ 4 = 4t, 12 ÷ 4 = 3. So t² − 4t + 3 = 0.", true));
+  const s3 = qa(list); s3.appendChild(el("span", { html: "<b>Step 3.</b> Factorise and solve <span class='m'>t² − 4t + 3 = 0</span>." }));
+  const [a, b] = rootsRow(s3, "", "Solutions of t² − 4t + 3 = 0");
+  i1.push(rootsItem(p, a, b, [1, 3], s3, "−1 × −3 = 3 and −1 + −3 = −4, so (t − 1)(t − 3) = 0, giving <b>t = 1 or t = 3</b>."));
+  const s4 = qa(list);
+  i1.push(numItem(p, oneRow(s4, "<b>Step 4.</b> The ball <b>first</b> reaches 12 m at", "t =", "s", "Time ball first reaches 12 m"), 1, s4, "“First” means the smaller time, on the way up: <b>t = 1</b>."));
+  group(p, q1, i1);
+
+  const q2 = qBlock(panel, "A model aeroplane's height after the motor starts is <span class='m'>h = −4t² + 28t − 40</span>.", "Solve");
+  q2.appendChild(el("p", { class: "tip", html: "Dividing every term by <b>−4</b> makes the t² term positive and the numbers small. Every sign flips." }));
+  const ql2 = el("div", { class: "qlist" }); q2.appendChild(ql2);
+  const w1 = qa(ql2); w1.appendChild(el("span", { html: ql(0) + "When is the aeroplane on the ground (h = 0)?" }));
+  const [c1, c2] = rootsRow(w1, "", "Times the aeroplane is on the ground");
+  const w2 = qa(ql2); w2.appendChild(el("span", { html: ql(1) + "When is the aeroplane 8 m above the ground?" }));
+  const [d1, d2] = rootsRow(w2, "", "Times the aeroplane is 8 m high");
+  const i2 = [
+    rootsItem(p, c1, c2, [2, 5], w1, "−4t² + 28t − 40 = 0. Divide by −4: t² − 7t + 10 = 0, so (t − 2)(t − 5) = 0, giving <b>t = 2 or t = 5</b>."),
+    rootsItem(p, d1, d2, [3, 4], w2, "−4t² + 28t − 40 = 8, so −4t² + 28t − 48 = 0. Divide by −4: t² − 7t + 12 = 0, so (t − 3)(t − 4) = 0, giving <b>t = 3 or t = 4</b>.")
+  ];
+  group(p, q2, i2);
+
+  const q3 = qBlock(panel, "A ball's height is <span class='m'>h = 25t − 5t²</span>. Put the working in order to find when it is 20 m high.", "Put in order");
+  const o3 = orderWidget(p, q3,
+    ["25t − 5t² = 20", "5t² − 25t + 20 = 0", "t² − 5t + 4 = 0", "(t − 1)(t − 4) = 0", "t = 1 or t = 4"],
+    [3, 1, 4, 0, 2],
+    "Set h = 20, rearrange to equal 0, divide by 5, factorise, then solve:");
+  group(p, q3, [o3]);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 5: the quadratic formula ===== */
+(() => {
+  const p = 5, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "key", html: "For <span class='m'>at² + bt + c = 0</span>: &nbsp;<span class='m'>t = <span class='frac'><span>−b ± √(b² − 4ac)</span><span>2a</span></span></span><br>The <b>discriminant</b> <span class='m'>Δ = b² − 4ac</span> tells you how many solutions there are." }));
+
+  const q1 = qBlock(panel, "Children throw tennis balls with height <span class='m'>h = 12t − 2t²</span>. To find when a ball is 16 m high, Mia rearranges to <span class='m'>2t² − 12t + 16 = 0</span>. Use the quadratic formula.", "With steps");
+  const list = el("div", { class: "qlist" }); q1.appendChild(list);
+  const s1 = qa(list); s1.appendChild(el("span", { html: "<b>Step 1.</b> Write down a, b and c. Watch the signs." }));
+  const A = numInput("a"), B = numInput("b"), Cc = numInput("c");
+  s1.appendChild(el("div", { class: "qa-row" }, [el("span", { class: "m", text: "a =" }), A, el("span", { class: "m", text: "b =" }), B, el("span", { class: "m", text: "c =" }), Cc]));
+  const abc = [numItem(p, A, 2, null, null), numItem(p, B, -12, null, null), numItem(p, Cc, 16, null, null)];
+  afterItems(p, abc, s1, () => "In 2t² − 12t + 16 = 0: <b>a = 2</b>, <b>b = −12</b> (the sign goes with the number), <b>c = 16</b>.");
+  const s2 = qa(list);
+  const D = oneRow(s2, "<b>Step 2.</b> Find the discriminant <span class='m'>b² − 4ac</span>:", "Δ =", "", "Discriminant");
+  const iD = numItem(p, D, 16, s2, "(−12)² − 4 × 2 × 16 = 144 − 128 = <b>16</b>. A negative number squared is positive.");
+  const s3 = qa(list); s3.appendChild(el("span", { html: "<b>Step 3.</b> Finish the formula: <span class='m'>t = <span class='frac'><span>12 ± √16</span><span>4</span></span></span>" }));
+  const [r1, r2] = rootsRow(s3, "", "Solutions using the formula");
+  const iR = rootsItem(p, r1, r2, [2, 4], s3, "√16 = 4, so t = (12 + 4) ÷ 4 = 16 ÷ 4 = <b>4</b> or t = (12 − 4) ÷ 4 = 8 ÷ 4 = <b>2</b>.");
+  group(p, q1, [...abc, iD, iR]);
+
+  const q2 = qBlock(panel, "The same ball, <span class='m'>h = 12t − 2t²</span>. Does it ever reach these heights? Work out the discriminant for each, then choose what it means.", "Discriminant");
+  const ql2 = el("div", { class: "qlist" }); q2.appendChild(ql2);
+  const H = [
+    [18, "2t² − 12t + 18 = 0", 0, "Reaches it exactly once (its highest point)", "144 − 4 × 2 × 18 = 144 − 144 = <b>0</b>. Δ = 0 means <b>one</b> solution (t = 3). The ball only just touches 18 m: that is its <b>maximum height</b>."],
+    [20, "2t² − 12t + 20 = 0", -16, "Never reaches it", "144 − 4 × 2 × 20 = 144 − 160 = <b>−16</b>. You can't take the square root of a negative number, so there are <b>no solutions</b>. The ball never gets to 20 m."]
+  ];
+  const OPT = ["Reaches it twice (up and down)", "Reaches it exactly once (its highest point)", "Never reaches it"];
+  const i2 = [];
+  H.forEach(([ht, eq, d, ans, why], k) => {
+    const w = qa(ql2);
+    w.appendChild(el("span", { html: `${ql(k)}<b>${ht} m:</b> <span class='m'>${eq}</span>` }));
+    const di = oneRow(w, "", "Δ =", "", "Discriminant for " + ht + " m");
+    const it = [numItem(p, di, d, null, null), choiceItem(p, w, OPT, ans, null, null)];
+    afterItems(p, it, w, () => why);
+    i2.push(...it);
+  });
+  group(p, q2, i2);
+
+  const q3 = qBlock(panel, "Without solving, sort each equation by how many solutions it has. Work out <span class='m'>b² − 4ac</span> in your head.", "Sort");
+  const i3 = sortWidget(p, q3, ["Two solutions (Δ > 0)", "One solution (Δ = 0)", "No solutions (Δ < 0)"], [
+    ["t² − 6t + 5 = 0", 0, "36 − 20 = 16, positive, so two solutions."],
+    ["t² − 6t + 9 = 0", 1, "36 − 36 = 0, so one solution."],
+    ["t² − 2t + 5 = 0", 2, "4 − 20 = −16, negative, so no solutions."],
+    ["t² + 4t + 4 = 0", 1, "16 − 16 = 0, so one solution."],
+    ["t² + 5t + 6 = 0", 0, "25 − 24 = 1, positive, so two solutions."],
+    ["t² + t + 3 = 0", 2, "1 − 12 = −11, negative, so no solutions."]
+  ]);
+  group(p, q3, i3);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 6: putting it together ===== */
+(() => {
+  const p = 6, panel = partPanel(p);
+  const f = t => 30 * t - 5 * t * t;
+  panel.appendChild(el("div", { class: "ctx", html: "<p>A water rocket is launched from the ground. Its height is <span class='m'>h = 30t − 5t²</span> metres after <span class='m'>t</span> seconds. Answer the questions, then use your answers to sketch its flight.</p>" }));
+  const q = qBlock(panel, "Answer each question about the rocket.", "Six steps");
+  const list = el("div", { class: "qlist" }); q.appendChild(list);
+  const all = [];
+
+  const w1 = qa(list);
+  all.push(numItem(p, oneRow(w1, ql(0) + "Height after 1 second:", "h =", "m", "Height after 1 second"), 25, w1, "30 × 1 − 5 × 1² = 30 − 5 = <b>25 m</b>."));
+
+  const w2 = qa(list);
+  all.push(numItem(p, oneRow(w2, ql(1) + "The rocket lands at", "t =", "s", "Time the rocket lands"), 6, w2, "30t − 5t² = 0 gives 5t(6 − t) = 0, so t = 0 (launch) or <b>t = 6</b> (lands)."));
+
+  const w3 = qa(list); w3.appendChild(el("span", { html: ql(2) + "When is the rocket 40 m high?" }));
+  const [a, b] = rootsRow(w3, "", "Times the rocket is 40 m high");
+  all.push(rootsItem(p, a, b, [2, 4], w3, "30t − 5t² = 40, so 5t² − 30t + 40 = 0. Divide by 5: t² − 6t + 8 = 0, so (t − 2)(t − 4) = 0, giving <b>t = 2 or t = 4</b>."));
+
+  const w4 = qa(list);
+  all.push(numItem(p, oneRow(w4, ql(3) + "It reaches its greatest height at", "t =", "s", "Time of greatest height"), 3, w4, "The vertex is halfway between the times it is on the ground: (0 + 6) ÷ 2 = <b>3</b>. (It's also halfway between 2 and 4.)"));
+
+  const w5 = qa(list);
+  all.push(numItem(p, oneRow(w5, ql(4) + "The greatest height is", "h =", "m", "Greatest height"), 45, w5, "Substitute t = 3: 30 × 3 − 5 × 3² = 90 − 45 = <b>45 m</b>."));
+
+  const w6 = qa(list); w6.appendChild(el("span", { html: ql(5) + "Does the rocket ever reach 50 m?" }));
+  all.push(choiceItem(p, w6, ["Yes, twice", "Yes, once", "No"], "No", w6, "The greatest height is 45 m, so the rocket <b>never</b> reaches 50 m. (Check: 5t² − 30t + 50 = 0 has Δ = 900 − 1000 = −100, which is negative.)"));
+  group(p, q, all);
+
+  const qs = qBlock(panel, "Sketch the rocket's flight. The launch point (0, 0) is plotted for you. Plot the <b>five</b> points you found in a) to e): after 1 second, landing, the two times at 40 m, and the highest point.", "Tap to plot");
+  qs.appendChild(el("p", { class: "tip", html: "Each small square on the height axis is 5 m. When you check, the real path is drawn so you can compare." }));
+  plotWidget(p, qs, {
+    chart: { xmin: 0, xmax: 7, xstep: 1, ymin: 0, ymax: 50, ystep: 5, ylabEvery: 2, h: 340, aria: "Grid for sketching the rocket's height against time" },
+    given: [[0, 0]], target: [[1, 25], [6, 0], [2, 40], [4, 40], [3, 45]], snapX: 1, snapY: 5, curve: f, from: 0, to: 6,
+    ptFb: "The key points are (1, 25), (2, 40), (3, 45) at the top, (4, 40) and (6, 0) when it lands. The path is symmetrical about t = 3."
+  });
+  group(p, qs, Q.slice(-1));
+
+  const q2 = qBlock(panel, "A rectangular garden bed is 3 m longer than it is wide. Its area is 40 m². Let the width be <span class='m'>x</span> metres.", "Area problem");
+  const l2 = el("div", { class: "qlist" }); q2.appendChild(l2);
+  const v1 = qa(l2); v1.appendChild(el("span", { html: "<b>Step 1.</b> Which equation matches the problem?" }));
+  const i2 = [choiceItem(p, v1, ["x(x + 3) = 40", "x + (x + 3) = 40", "2x + 2(x + 3) = 40"], "x(x + 3) = 40", v1,
+    "Area = width × length = x × (x + 3), so <b>x(x + 3) = 40</b>. The other two add the sides (that's perimeter, not area).", true)];
+  const v2 = qa(l2); v2.appendChild(el("span", { html: "<b>Step 2.</b> Expand and rearrange to <span class='m'>x² + 3x − 40 = 0</span>, then solve." }));
+  const [e1, e2] = rootsRow(v2, "", "Solutions of x² + 3x − 40 = 0", "x");
+  i2.push(rootsItem(p, e1, e2, [5, -8], v2, "8 × −5 = −40 and 8 + −5 = 3, so (x + 8)(x − 5) = 0, giving <b>x = −8 or x = 5</b>."));
+  const v3 = qa(l2); v3.appendChild(el("span", { html: "<b>Step 3.</b> Give the size of the garden bed." }));
+  const W = numInput("Width"), Ln = numInput("Length");
+  v3.appendChild(el("div", { class: "qa-row" }, [el("span", { text: "Width" }), W, el("span", { class: "unit", text: "m" }), el("span", { text: "  Length" }), Ln, el("span", { class: "unit", text: "m" })]));
+  const iw = [numItem(p, W, 5, null, null), numItem(p, Ln, 8, null, null)];
+  afterItems(p, iw, v3, () => "A width can't be negative, so reject x = −8. The width is <b>5 m</b> and the length is 5 + 3 = <b>8 m</b>. Check: 5 × 8 = 40 ✓");
+  i2.push(...iw);
+  group(p, q2, i2);
+  finishPanel(p, panel);
+})();
+
+/* ---------- Navigation ---------- */
+const NP = PARTS.length;
+const ALL_PARTS = PARTS.map((_, i) => i + 1);
+const SCREENS = ["start", ...PARTS.map((_, i) => String(i + 1)), "review"];
+let cur = "start";
+const isPart = n => /^\d+$/.test(n);
+const partItems = p => Q.filter(q => q.part === p && q.max > 0);
+const partScore = p => { const it = partItems(p); return [it.reduce((s, q) => s + q.mark(), 0), it.reduce((s, q) => s + q.max, 0)]; };
+const allChecked = () => PARTS.every((_, i) => checked[i + 1]);
+const frontier = () => { for (let p = 1; p <= NP; p++) if (!checked[p]) return p; return NP + 1; };
+const pct = (s, m) => Math.round(100 * s / m) + "%";
+
+function showScreen(name) {
+  SCREENS.forEach(s => $("s-" + s).hidden = s !== name);
+  flagged.forEach(([, els]) => els.forEach(e => e.classList.remove("missing"))); flagged = [];
+  cur = name;
+  $("partNav").hidden = !isPart(name);
+  if (name === "review") buildReview();
+  updateNav(); window.scrollTo(0, 0);
+}
+function updateNav() {
+  renderSteps();
+  if (!isPart(cur)) return;
+  const p = +cur, done = partItems(p).every(q => q.answered());
+  $("prevBtn").disabled = endedEarly ? !ALL_PARTS.some(q => q < p && checked[q]) : p === 1;
+  $("checkBtn").hidden = !!checked[p] || submitted;
+  $("nextBtn").disabled = !checked[p];
+  $("nextBtn").textContent = endedEarly ? (ALL_PARTS.some(q => q > p && checked[q]) ? "Next part" : "Back to my scores") : p === NP ? "Go to submit page" : "Next part";
+  // Stop pulsing anything that has now been answered.
+  flagged = flagged.filter(([q, els]) => { if (q.answered()) { els.forEach(e => e.classList.remove("missing")); return false; } return true; });
+  const hint = $("navHint");
+  if (checked[p] || submitted) { hint.textContent = ""; hint.classList.remove("miss"); }
+  else if (done) { hint.textContent = "Press Check answers to see how you went."; hint.classList.remove("miss"); }
+  else if (!flagged.length) { hint.textContent = "Answer every question in this part, then press Check answers."; hint.classList.remove("miss"); }
+}
+function renderSteps() {
+  const st = $("steps"); st.replaceChildren();
+  const f = frontier();
+  for (let i = 1; i <= NP; i++) {
+    const b = el("button", { class: "step" + (cur === String(i) ? " cur" : checked[i] ? " done" : ""), type: "button", text: i, "aria-label": "Part " + i + ": " + PARTS[i - 1].name });
+    b.disabled = endedEarly ? !checked[i] : i > f;
+    b.addEventListener("click", () => showScreen(String(i)));
+    st.appendChild(b);
+  }
+  if (allChecked() || endedEarly) { const b = el("button", { class: "step" + (cur === "review" ? " cur" : ""), type: "button", text: "✓", "aria-label": "Scores and submit" }); b.addEventListener("click", () => showScreen("review")); st.appendChild(b); }
+}
+document.addEventListener("input", () => { if (started) updateNav(); });
+document.addEventListener("change", () => { if (started) updateNav(); });
+document.addEventListener("click", () => { if (started) setTimeout(updateNav, 0); });
+$("prevBtn").addEventListener("click", () => {
+  if (endedEarly) { const b = ALL_PARTS.filter(p => p < +cur && checked[p]).pop(); if (b) showScreen(String(b)); return; }
+  showScreen(String(+cur - 1));
+});
+$("nextBtn").addEventListener("click", () => {
+  if (!checked[+cur]) return;
+  if (endedEarly) { const n = ALL_PARTS.find(p => p > +cur && checked[p]); showScreen(n ? String(n) : "review"); return; }
+  showScreen(+cur === NP ? "review" : String(+cur + 1));
+});
+$("revBack").addEventListener("click", () => showScreen(String(NP)));
+
+/* ---------- Check answers ---------- */
+$("checkBtn").addEventListener("click", () => {
+  const p = +cur;
+  if (checked[p] || submitted) return;
+  const missing = partItems(p).filter(q => !q.answered());
+  if (missing.length) {
+    // Don't mark yet: make every blank answer pulse orange and point the student to the first one.
+    flagged.forEach(([, els]) => els.forEach(e => e.classList.remove("missing")));
+    flagged = missing.map(q => { const els = q.blank ? q.blank() : []; els.forEach(e => e.classList.add("missing")); return [q, els]; });
+    const n = flagged.reduce((t, [, els]) => t + els.length, 0) || missing.length;
+    const hint = $("navHint");
+    hint.textContent = `You have missed ${n} answer${n === 1 ? "" : "s"}. ${n === 1 ? "It is" : "They are"} flashing orange above.`;
+    hint.classList.add("miss");
+    const first = flagged.find(([, els]) => els.length);
+    if (first) first[1][0].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    return;
+  }
+  checked[p] = true;
+  $("s-" + p).querySelectorAll("input.box").forEach(i => i.readOnly = true);
+  $("s-" + p).querySelectorAll("select").forEach(s => s.disabled = true);
+  Q.filter(q => q.part === p).forEach(q => q.annotate(q.mark()));
+  const [s, m] = partScore(p);
+  const r = $("res-" + p);
+  r.className = "part-result " + (s === m ? "good" : "mixed");
+  r.innerHTML = `<strong>Part ${p}: ${s}/${m} (${pct(s, m)})</strong><span>${s === m ? "All correct. Well done!" : "Read the feedback in the red boxes above, then go to the next part."}</span>`;
+  r.hidden = false;
+  updateNav();
+  sendLive(); // this part's score goes to the teacher's screen
+  const firstFb = $("s-" + p).querySelector(".fb");
+  (firstFb || r).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+});
+
+/* ---------- Start ---------- */
+const studentClass = () => LINK_CLASS || $("cl").value.trim();
+const nameOK = () => $("fn").value.trim() && studentClass();
+["fn", "cl"].forEach(id => $(id).addEventListener("input", () => { $("startBtn").disabled = !nameOK(); $("doneMsg").hidden = true; }));
+$("nameForm").addEventListener("submit", e => { e.preventDefault(); if (nameOK()) $("startBtn").click(); });
+// Enter starts the task once the details are filled in; otherwise it moves to the box that is still empty.
+["fn", "cl"].forEach(id => $(id).addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  if (nameOK()) { $("startBtn").click(); return; }
+  if (!$("fn").value.trim()) $("fn").focus();
+  else if (!LINK_CLASS) $("cl").focus();
+}));
+$("startBtn").addEventListener("click", () => {
+  if (!nameOK() || started) return;
+  // Students submit once: the same name can't start again on this device after submitting or ending early.
+  if (alreadyDone()) { $("doneMsg").hidden = false; return; }
+  started = true; startTime = Date.now();
+  beginAttempt();
+  $("who").textContent = $("fn").value.trim() + " · " + studentClass();
+  ["fn", "cl"].forEach(id => $(id).disabled = true);
+  $("top").hidden = false; $("endBtn").hidden = false; showScreen("1"); tick(); setInterval(tick, 1000);
+  sendLive(); // name goes to the teacher's screen
+});
+function elapsed() { const s = Math.floor(((submitted ? endTime : Date.now()) - startTime) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function tick() {
+  if (!started) return;
+  const t = $("timer"); t.textContent = elapsed() + (submitted ? "" : " / " + SUGGESTED_MINUTES + ":00");
+  t.classList.toggle("over", !submitted && Date.now() - startTime > SUGGESTED_MINUTES * 60000);
+}
+window.addEventListener("beforeunload", e => {
+  if (MODE !== "student") return;
+  if ((started && !submitted) || (submitted && !allSent())) { e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ---------- Scores + submit ---------- */
+// Overall = total marks earned ÷ marks available. Ending early: only checked parts count; parts never checked are "not done".
+const countedParts = () => ALL_PARTS.filter(p => !endedEarly || checked[p]);
+function totals() { let s = 0, m = 0; countedParts().forEach(p => { const [a, b] = partScore(p); s += a; m += b; }); return [s, m]; }
+function buildReview() {
+  const t = $("scoreTable"); t.replaceChildren();
+  t.appendChild(el("tr", {}, [el("th", { text: "Part" }), el("th", { text: "Score", style: "text-align:right" }), el("th", { text: "Percent", style: "text-align:right" })]));
+  for (let p = 1; p <= NP; p++) {
+    if (endedEarly && !checked[p]) { t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PARTS[p - 1].name }), el("td", { class: "n", text: "not done" }), el("td", { class: "n", text: "not done" })])); continue; }
+    const [s, m] = partScore(p);
+    t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PARTS[p - 1].name }), el("td", { class: "n", text: s + "/" + m }), el("td", { class: "n", text: pct(s, m) })]));
+  }
+  const [s, m] = totals();
+  t.appendChild(el("tr", { class: "total" }, [el("td", { text: "Total" }), el("td", { class: "n", text: m ? s + "/" + m : "not done" }), el("td", { class: "n", text: m ? pct(s, m) : "not done" })]));
+}
+$("submitBtn").addEventListener("click", () => {
+  if (submitted || !allChecked()) return;
+  submitted = true; endTime = Date.now(); tick();
+  $("submitBtn").disabled = true; $("submitBtn").textContent = "Submitted"; $("revBack").hidden = true;
+  $("revEyebrow").textContent = "Submitted"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
+  $("revSub").textContent = "Time taken: " + elapsed() + ". You can tap a part number at the top to look back at your feedback.";
+  $("endBtn").hidden = true; $("endConfirm").hidden = true;
+  sendLive(); finishAttempt();
+});
+
+/* ---------- End my task early ---------- */
+$("endBtn").addEventListener("click", () => { if (!submitted) { $("endConfirm").hidden = false; $("endNo").focus(); } });
+$("endNo").addEventListener("click", () => { $("endConfirm").hidden = true; $("endBtn").focus(); });
+$("endYes").addEventListener("click", () => {
+  $("endConfirm").hidden = true;
+  if (submitted) return;
+  endedEarly = true; submitted = true; endTime = Date.now(); tick();
+  document.querySelectorAll("#app input.box").forEach(i => i.readOnly = true);
+  document.querySelectorAll("#app select").forEach(x => x.disabled = true);
+  document.querySelectorAll("#app .small-btn").forEach(b => b.hidden = true);
+  document.querySelectorAll("#app .missing").forEach(e => e.classList.remove("missing"));
+  flagged = [];
+  $("endBtn").hidden = true;
+  $("submitBtn").hidden = true; $("revBack").hidden = true;
+  $("revEyebrow").textContent = "Task ended"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
+  $("revSub").textContent = "Time taken: " + elapsed() + ". Your scores have been sent to your teacher. Parts you didn't check show as not done." + (ALL_PARTS.some(p => checked[p]) ? " You can tap a part number at the top to look back at your feedback." : "");
+  showScreen("review");
+  sendLive(); finishAttempt();
+});
+/* =====================================================================
+   LIVE SENDING (student → teacher's screen)
+   Each update holds the student's whole progress, so a missed update is
+   covered by the next. Unsent results are kept in this browser and resent
+   until the teacher's screen confirms them.
+   ===================================================================== */
+const OUTBOX = TASK_SLUG + ":outbox:" + ROOM;
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+let attemptId = newId();
+const DEVICE_KEY = TASK_SLUG + ":device";
+const deviceId = (() => { const d = store.get(DEVICE_KEY); if (typeof d === "string" && /^[A-Z2-9]{10}$/.test(d)) return d; const n = randCode(10); store.set(DEVICE_KEY, n); return n; })();
+
+/* ---------- One attempt per student ----------
+   The attempt keeps its id if the student reloads part-way through (same row on the teacher's screen).
+   After Submit or End my task, the same name can't start again on this device (students submit once). */
+const ATTEMPT_KEY = TASK_SLUG + ":attempt:" + ROOM;
+function alreadyDone() { const a = store.get(ATTEMPT_KEY); return !!(a && a.done && a.name === nameKey($("fn").value)); }
+function beginAttempt() {
+  const nk = nameKey($("fn").value), a = store.get(ATTEMPT_KEY);
+  attemptId = a && !a.done && a.name === nk && typeof a.id === "string" ? a.id : newId();
+  seq = 0;
+  store.set(ATTEMPT_KEY, { id: attemptId, name: nk, done: false, savedAt: Date.now() });
+}
+function finishAttempt() {
+  store.set(ATTEMPT_KEY, { id: attemptId, name: nameKey($("fn").value), done: true, savedAt: Date.now() });
+}
+let seq = 0, stBusy = false, lastPostFailed = false;
+const sentAt = {};
+
+function progressPayload() {
+  const r4 = x => Math.round(x * 10000) / 10000;
+  const parts = [1, 2, 3, 4, 5, 6].map(p => { if (!checked[p]) return null; const [s, m] = partScore(p); return r4(s / m); });
+  let overall = null;
+  if (submitted) { const [s, m] = totals(); overall = m ? r4(s / m) : null; }
+  return { type: "progress", room: ROOM, id: attemptId, device: deviceId, seq: ++seq, name: $("fn").value.trim(), cls: studentClass(), parts, overall, finished: submitted, endedEarly, submittedAt: submitted ? endTime : null, acked: false };
+}
+// The outbox holds the latest update of every student on this device (e.g. a shared laptop), so nothing unsent is lost.
+let outboxMem = null; // copy in memory in case browser storage is blocked
+function getBox() {
+  let b = store.get(OUTBOX) || outboxMem;
+  if (b && b.type === "progress") b = { items: { [b.id]: b }, savedAt: b.savedAt }; // older single-result format
+  if (!b || typeof b.items !== "object" || !b.items) b = { items: {}, savedAt: Date.now() };
+  return b;
+}
+function saveBox(b) { outboxMem = b; store.set(OUTBOX, b); }
+const pending = () => Object.values(getBox().items).filter(o => o && !o.acked);
+function allSent() { return pending().length === 0; }
+function currentOutbox() { return getBox().items[attemptId] || null; }
+function sendLive() {
+  if (MODE !== "student") return;
+  const payload = progressPayload();
+  const b = getBox();
+  b.items[attemptId] = payload; b.savedAt = payload.savedAt = Date.now();
+  saveBox(b);
+  ensureConnection();
+  updateSendStatus();
+}
+// Each unconfirmed result is posted to Firebase (resent every 8 seconds until the teacher's screen confirms it).
+async function flushOutbox() {
+  for (const o of pending()) {
+    const k = o.id + ":" + o.seq;
+    if (sentAt[k] && Date.now() - sentAt[k] < 8000) continue;
+    sentAt[k] = Date.now();
+    const m = fbMsg(o); if (!m) continue;
+    try { await fbReq("POST", ROOM + "/in", m); lastPostFailed = false; }
+    catch (e) { lastPostFailed = !e.status; } // no status = no network; 401 = the teacher's screen hasn't opened this class yet
+  }
+}
+// Replies from the teacher's screen; only checked while something is waiting.
+async function stPoll() {
+  let got; try { got = await fbReq("GET", ROOM + "/out/" + deviceId); } catch (e) { return; }
+  if (!got || typeof got !== "object") return;
+  for (const k of Object.keys(got)) {
+    let d = null; try { d = JSON.parse(got[k] && got[k].p); } catch (e) {}
+    if (d && d.type === "ack") {
+      const b = getBox(), o = b.items[d.id];
+      if (o && d.seq >= o.seq && !o.acked) { o.acked = true; saveBox(b); }
+    }
+    fbReq("DELETE", ROOM + "/out/" + deviceId + "/" + k).catch(() => {});
+  }
+  updateSendStatus();
+}
+async function ensureConnection() {
+  if (MODE !== "student" || stBusy || allSent()) return;
+  stBusy = true;
+  try { await flushOutbox(); await stPoll(); } finally { stBusy = false; updateSendStatus(); }
+}
+setInterval(ensureConnection, 2000);
+window.addEventListener("online", () => { if (MODE === "student") { for (const k in sentAt) delete sentAt[k]; ensureConnection(); } });
+
+function updateSendStatus() {
+  if (MODE !== "student" || !started) return;
+  const o = currentOutbox();
+  const sent = (!o || o.acked) && allSent();
+  const pill = $("liveStat");
+  // Full wording, plus a short form that only shows on an upright phone (screen readers always get the full wording)
+  const say = (long, short, cls) => { pill.className = "live-stat" + cls; pill.replaceChildren(el("span", { class: "ls-long", text: long }), el("span", { class: "ls-short", "aria-hidden": "true", text: short })); };
+  if (!sent && lastPostFailed) say("Can't reach the live results. Keep this page open", "Not sent", "");
+  else if (sent) say("Sent to your teacher ✓", "✓ Sent", " ok");
+  else say("Waiting for your teacher's screen…", "Waiting…", "");
+  if (submitted) {
+    const s = $("saveStatus"); s.hidden = false;
+    if (sent) { s.className = "save ok"; s.textContent = "Sent to your teacher ✓"; }
+    else { s.className = "save wait"; s.textContent = "Waiting for your teacher's screen. Keep this page open and your results will send automatically."; }
+  }
+}
+
+/* ---------- Start the right page ---------- */
+if (MODE === "teacher") {
+  teacherInit();
+} else {
+  $("app").hidden = false;
+  document.title = TASK_TITLE;
+  if (LINK_CLASS) { $("classTag").hidden = false; $("classShow").textContent = LINK_CLASS; }
+  else { $("classField").hidden = false; $("cl").required = true; }
+  // A result from an earlier visit that never reached the teacher is sent now.
+  purgeExpired();
+  if (!allSent()) ensureConnection();
+}
+</script>
+</body>
+</html>
